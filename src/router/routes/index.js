@@ -21,11 +21,12 @@ export const LoginRoute = {
   name: "Login",
   component: () => import("@/pages/login/index.vue"),
   meta: {
-    title: "登陆",
+    title: "登录",
     ignore: true
   }
 };
 
+// 默认路由
 export const DashboardRoute = {
   path: "/dashboard",
   name: BASEHOME_NAME,
