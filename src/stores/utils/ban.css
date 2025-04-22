@@ -1,0 +1,10 @@
+#app .enter-x,
+#app .-enter-x,
+#app .enter-y,
+#app .-enter-y {
+  transition: none;
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+/* 去除布局的动画 */

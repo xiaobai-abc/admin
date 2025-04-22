@@ -1,0 +1,91 @@
+@import "./reset.css";
+
+// @import "../icon/iconfont.css";
+
+@import "./animation.less";
+
+@import "./transition.less";
+
+html,
+body {
+  line-height: 1;
+  font-family: "al_regular";
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+// 全局样式
+
+#app {
+  .lightYellowBtn {
+    background-color: @lightYellowBg;
+    color: #fff;
+
+    &:hover {
+      background-color: @lightYellowHover;
+    }
+
+    &.active {
+      background-color: @lightYellowActive;
+    }
+
+    &:active {
+      background-color: @lightYellowClick;
+    }
+  }
+
+  .lightBlueBtn {
+    background-color: @lightBlueBg;
+    color: @lightBlueColor;
+
+    &:hover {
+      background-color: @lightBlueHover;
+    }
+
+    &.active {
+      background-color: @lightBlueActive;
+    }
+
+    &:active {
+      background-color: @lightBlueClick;
+    }
+  }
+
+  // card 多列布局 自适应
+  // .cardContent {
+  //   display: grid;
+  //   grid-template-columns: repeat(auto-fill, minmax(352px, 1fr));
+  //   column-gap: 70px;
+  //   // row-gap: 24px;
+  //   align-content: flex-start;
+  //   margin-bottom: 20px;
+  // }
+}
+
+// 结果页撑满页面
+.result {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background-color: var(--color-bg-1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inset: 0 0 0 0;
+  z-index: 199;
+}
+
+// 列表页面的通用背景样式
+.page-view {
+  background-color: @pageBg;
+  padding: 0 14px 0;
+  overflow: hidden;
+  color: @textColor2;
+}
+
+.action-view {
+  padding-bottom: 40px;
+}
