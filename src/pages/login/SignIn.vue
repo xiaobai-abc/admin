@@ -9,50 +9,95 @@
       :rules="rules"
       @submit="handleSubmit"
     >
-      <a-form-item field="username" v-bind="formItemArres">
-        <FormItemLabel>账号</FormItemLabel>
+      <a-form-item
+        :field="keys.username"
+        v-bind="formItemArres"
+        :validate-status="formStatus[keys.username].status"
+      >
+        <FormItemLabel :error="formStatus[keys.username].message">
+          账号
+        </FormItemLabel>
         <a-input
+          allow-clear
           class="input"
-          v-model="formData.username"
+          v-model="formData[keys.username]"
           placeholder="请输入账号"
         />
       </a-form-item>
-      <a-form-item field="password" v-bind="formItemArres">
-        <FormItemLabel>密码</FormItemLabel>
-        <a-input
+      <a-form-item
+        :field="keys.password"
+        v-bind="formItemArres"
+        :validate-status="formStatus[keys.password].status"
+      >
+        <FormItemLabel :error="formStatus[keys.password].message">
+          密码
+        </FormItemLabel>
+        <a-input-password
+          allow-clear
           class="input"
-          v-model="formData.password"
+          v-model="formData[keys.password]"
           placeholder="请输入密码"
+          :invisible-button="false"
         />
       </a-form-item>
-      <a-form-item no-style> <HandlerToggle></HandlerToggle> </a-form-item>
+      <HandlerToggle></HandlerToggle>
       <a-form-item no-style>
         <a-button class="submit" html-type="submit" type="primary" long>
           登录
         </a-button>
       </a-form-item>
     </a-form>
+  
   </div>
 </template>
 
 <script setup>
-import { ref, reactive } from "vue";
+import { ref, reactive, toRaw } from "vue";
 import FormTitle from "./components/form-title.vue";
 import FormItemLabel from "./components/form-item-label.vue";
 import HandlerToggle from "./components/handler-toggle.vue";
 import { formItemArres } from "./modules/form-item.js";
+
+const keys = {
+  username: "username",
+  password: "password"
+};
+
 const formData = reactive({
-  username: "",
-  password: ""
+  [keys.username]: "admin",
+  [keys.password]: "123456"
+});
+const formStatus = reactive({
+  [keys.username]: {
+    status: "",
+    message: ""
+  },
+  [keys.password]: {
+    status: "",
+    message: ""
+  }
 });
 
 function handleSubmit({ values, errors }) {
-  console.log(values, errors);
+  Object.keys(formStatus).forEach((key) =>
+    Object.assign(formStatus[key], { status: "", message: "" })
+  );
+  if (errors) {
+    Object.keys(errors).forEach((key) => {
+      const item = formStatus[key];
+      item.status = "error";
+      item.message = errors[key].message;
+    });
+    return;
+  }
+
+  const params = toRaw(values);
+  console.log(params);
 }
 
 const rules = {
-  username: [{ required: true, message: "请输入账号" }],
-  password: [{ required: true, message: "请输入密码" }]
+  [keys.username]: [{ required: true, message: "请先输入账号!" }],
+  [keys.password]: [{ required: true, message: "请输入密码!" }]
 };
 </script>
 
@@ -71,11 +116,26 @@ const rules = {
         font-size: 18px;
         padding: 0;
       }
+
+      :deep(.arco-input-clear-btn) {
+        visibility: inherit;
+      }
+      &:not(.acco-input-focus) {
+        :deep(.arco-input-icon-hover::before) {
+          background-color: var(--color-fill-4);
+        }
+      }
     }
+
     .arco-input-wrapper.arco-input-focus,
     .arco-input-wrapper:focus-within {
       border-color: rgb(var(--primary-6));
     }
+    .arco-input-wrapper.arco-input-error,
+    .arco-input-wrapper.arco-input-error:focus-within {
+      border-color: rgb(var(--danger-6));
+    }
+
     .submit {
       // height: 60px;
       height: 72px;

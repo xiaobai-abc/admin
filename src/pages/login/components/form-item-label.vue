@@ -1,18 +1,23 @@
 <template>
   <div class="form-label">
     <slot></slot>
-    <div class="error-info">错误xxxxx</div>
+    <transition name="form-blink" appear>
+      <div class="error-info" v-if="error" role="alert">{{ error }}</div>
+    </transition>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive } from "vue";
+const props = defineProps({
+  error: String
+});
 </script>
 
 <style lang="less" scoped>
 .form-label {
   color: #828282;
-  font-size: 14px;
+  font-size: 16px;
   font-style: normal;
   display: flex;
   align-items: center;
@@ -20,7 +25,7 @@ import { ref, reactive } from "vue";
   padding: 16px 20px 16px;
   .error-info {
     color: #eb5757;
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 </style>

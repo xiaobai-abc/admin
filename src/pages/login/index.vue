@@ -2,7 +2,9 @@
   <div class="login-page">
     <CardContent></CardContent>
     <div class="content">
-      <component :is="formMap[active]"></component>
+      <transition name="scale" appear>
+        <component :is="formMap[active]"></component>
+      </transition>
     </div>
   </div>
 </template>
@@ -28,12 +30,22 @@ provide("handler", {
   toSignIn: () => {
     active.value = "signIn";
   },
+  toSignInCode: () => {
+    active.value = "signInCode";
+  },
   toSignUp: () => {
     active.value = "signUp";
   },
   toResetPassword: () => {
     active.value = "resetPassword";
   }
+});
+provide("active", active);
+provide("typeMap", {
+  signIn: "登录",
+  signInCode: "验证码登录",
+  signUp: "注册",
+  resetPassword: "忘记密码"
 });
 </script>
 
@@ -47,12 +59,22 @@ provide("handler", {
   justify-content: center;
   align-items: center;
   .content {
+    width: 550px;
+    height: 100%;
+
     .form-bg {
       width: 550px;
       border-radius: 20px;
       background: #fff;
       box-shadow: 0px 4px 40px 20px rgba(0, 0, 0, 0.04);
       padding: 44px 40px;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      &.scale-enter-from,
+      &.scale-leave-to {
+        transform: translateY(-50%) scale(0.9);
+      }
     }
   }
 }
