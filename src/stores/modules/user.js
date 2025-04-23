@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { getAuthCache, setAuthCache, removeAuthCache } from "@/utils/auth";
+import { getAuthCache, setAuthCache, removeAuthCache } from "@/utils/storage";
 import { getUserInfo, postLogin } from "@/api/user.js";
 import { store } from "@/stores";
 import { router, resetRouter } from "@/router";
@@ -14,12 +14,15 @@ const isSkipPermissions = (() => {
   return JSON.parse(SkipPermissions || "false");
 })();
 
+const defalutRoleCode = ["dashboard"]; // 使用默认的权限 仅共测试使用
+
 export const useUserStore = defineStore("app-user", {
   state: () => ({
     token: "",
     userInfo: null,
     lastUpdateTime: 0,
-    roleCode: -1 //权限列表
+    roleCode: -1, //权限列表
+    isVisitor: false // 是否是游客 游客模式 和 跳过权限验证两个分开
   }),
   actions: {
     clearToken() {
@@ -57,6 +60,12 @@ export const useUserStore = defineStore("app-user", {
         router.replace("/");
       });
     },
+    // 游客登录
+    visitorLogin() {
+      this.setToken("visitor");
+      this.lastUpdateTime = 0;
+      router.replace("/");
+    },
 
     // 接口 获取用户信息
     getUserInfoAction() {
@@ -65,6 +74,16 @@ export const useUserStore = defineStore("app-user", {
         this.setUserInfo({});
         return Promise.resolve({});
       }
+      // debugger
+      // 触发游客模式
+      const token = this.getToken();
+      if (token == "visitor") {
+        this.isVisitor = true;
+        this.roleCode = defalutRoleCode;
+        this.setUserInfo({});
+        return Promise.resolve({});
+      }
+
       return getUserInfo().then(
         (data) => {
           this.roleCode = 1;
@@ -108,7 +127,9 @@ export const useUserStore = defineStore("app-user", {
     //   return state.token || getAuthCache();
     // },
     getRoleCode(state) {
-      return state.roleCode;
+      return typeof Array.isArray(state.roleCode)
+        ? [...state.roleCode]
+        : state.roleCode;
     },
     getUserInformation(state) {
       return state.userInfo || {};

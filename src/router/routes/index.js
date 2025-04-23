@@ -27,8 +27,8 @@ export const LoginRoute = {
 };
 
 // 默认路由
-export const DashboardRoute = {
-  path: "/dashboard",
+export const DefaultRoute = {
+  path: "/home",
   name: BASEHOME_NAME,
   // redirect: "/dashboard/index",
   component: LAYOUT,
@@ -36,13 +36,13 @@ export const DashboardRoute = {
     title: BASEHOME_TITLE,
     icon: "home"
   },
-  redirect: "/dashboard/index",
+  redirect: "/home/index",
   children: [
     {
       path: "index",
-      name: "DashboardDetail",
+      name: "HomeIndex",
       meta: {},
-      component: () => import("@/pages/dashboard/index.vue")
+      component: () => import("@/pages/home/index.vue")
     }
   ]
 };
@@ -60,7 +60,7 @@ export const RootRoute = {
 export const basicRoutes = [
   LoginRoute,
   RootRoute,
-  DashboardRoute,
+  DefaultRoute,
   TestPage,
   // ERROR_LOG_ROUTE,
   REDIRECT_MAIN,
@@ -68,18 +68,4 @@ export const basicRoutes = [
 ];
 
 // 路由排序 菜单列表的排序
-export const menuOrderConfig = [
-  "/dashboard",
-  "/device", // 设备
-  "/product", // 产品
-  "/inventory", // 库存
-  "/customer", // 客户
-  "/communication", // 通讯
-  "/interface", // 接口
-  "/administrators", // 管理员
-  "/oplog", // 操作日志
-
-  "/traceability", //溯源管理 未定
-
-  "/map"
-];
+export const menuOrderConfig = ["/dashboard"];

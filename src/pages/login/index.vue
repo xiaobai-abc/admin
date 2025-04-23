@@ -6,6 +6,10 @@
         <component :is="formMap[active]"></component>
       </transition>
     </div>
+    <div class="visitor">
+      <!-- 游客 -->
+      <a-button @click="onGuest">游客登录</a-button>
+    </div>
   </div>
 </template>
 
@@ -16,6 +20,9 @@ import SignIn from "./SignIn.vue";
 import SignUp from "./SignUp.vue";
 import ResetPassword from "./ResetPassword.vue";
 import SignInCode from "./SignInCode.vue";
+import { useUserStore } from "../../stores/modules/user";
+
+const userStore = useUserStore();
 
 const formMap = {
   signIn: SignIn, // 登录
@@ -47,12 +54,20 @@ provide("typeMap", {
   signUp: "注册",
   resetPassword: "忘记密码"
 });
+
+function onGuest() {
+  userStore.visitorLogin();
+}
 </script>
 
 <style lang="less" scoped>
+.visitor {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+}
 .login-page {
   background-color: #f4f6f6;
-  width: 100vw;
   height: 100vh;
   overflow: hidden;
   display: flex;

@@ -1,9 +1,9 @@
 import { defineStore } from "pinia";
 import { deepClone } from "@/utils/lib.js";
 import { isRouteIncluded } from "@/router/util/routeMatch.js";
-import { asyncRoutes, menuOrderConfig, DashboardRoute } from "@/router/routes";
+import { asyncRoutes, menuOrderConfig, DefaultRoute } from "@/router/routes";
 import { useUserStore } from "./user";
-import { PermissionsMap } from "@/utils/auth/permissions.js";
+import { PermissionsMap } from "@/auth/permissions.js";
 
 // 存储 路由 权限 菜单列表
 export const usePermissionStore = defineStore("app-permission", {
@@ -39,7 +39,7 @@ export const usePermissionStore = defineStore("app-permission", {
       }
 
       const result = [];
-      [DashboardRoute, ...routes].forEach((route) => {
+      [DefaultRoute, ...routes].forEach((route) => {
         // const root = route.path.slice(0);
 
         const { meta: routeMeta, children: routeChildren } = route;
@@ -85,7 +85,10 @@ export const usePermissionStore = defineStore("app-permission", {
       const permRoutesList = routesList.filter((route) => {
         const cleanPath = route.path?.split("/").join("");
         const permChunk = PermissionsMap[cleanPath];
-        return Array.isArray(permChunk) && permChunk.includes(roleCode);
+        const hasIntersection = permChunk.some((item) =>
+          roleCode.includes(item)
+        );
+        return Array.isArray(permChunk) && hasIntersection;
       });
 
       // 根据顺序进行排序

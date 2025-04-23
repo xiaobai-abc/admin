@@ -1,7 +1,7 @@
 // 主页面配置
-export const BASEHOE = "/dashboard/index";
+export const BASEHOE = "/home/index";
 
-export const BASEHOME_NAME = "Dashboard";
+export const BASEHOME_NAME = "Home";
 export const BASEHOME_TITLE = "主页";
 
 /**
@@ -12,7 +12,7 @@ export const BASEHOME_TITLE = "主页";
  */
 
 /**
- * 点击input 聚焦弹出窗口选择 数据 
+ * 点击input 聚焦弹出窗口选择 数据
  * 基础聚焦版本有两个
  * 添加入库的仓库选择
  * 添加报损的设备选择
