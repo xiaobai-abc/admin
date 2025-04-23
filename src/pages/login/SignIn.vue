@@ -17,12 +17,11 @@
         <FormItemLabel :error="formStatus[keys.username].message">
           账号
         </FormItemLabel>
-        <a-input
+        <FormInput
           allow-clear
-          class="input"
           v-model="formData[keys.username]"
           placeholder="请输入账号"
-        />
+        ></FormInput>
       </a-form-item>
       <a-form-item
         :field="keys.password"
@@ -32,9 +31,8 @@
         <FormItemLabel :error="formStatus[keys.password].message">
           密码
         </FormItemLabel>
-        <a-input-password
-          allow-clear
-          class="input"
+        <FormInput
+          password
           v-model="formData[keys.password]"
           placeholder="请输入密码"
         />
@@ -54,6 +52,7 @@ import { ref, reactive, toRaw } from "vue";
 import FormTitle from "./components/form-title.vue";
 import FormItemLabel from "./components/form-item-label.vue";
 import HandlerToggle from "./components/handler-toggle.vue";
+import FormInput from "./components/form-input.vue";
 import { formItemArres } from "./modules/form-item.js";
 
 const keys = {
@@ -103,61 +102,6 @@ const rules = {
 .sign-in-view {
   .form {
     margin-top: 16px;
-    .input {
-      // height: 54px;
-      height: 64px;
-      border-radius: 10px;
-      background-color: transparent;
-      border-color: #bdbdbd;
-      padding: 0 20px;
-      :deep(.arco-input) {
-        font-size: 18px;
-        padding: 0;
-      }
-      :deep(.arco-input::-ms-reveal) {
-        display: none;
-      }
-      :deep(.arco-input::-ms-clear) {
-        display: none;
-      }
-      :deep(.arco-input::-o-clear) {
-        display: none;
-      }
-      :deep(.arco-input[type="password"]) {
-        letter-spacing: 3px;
-        font-size: 24px;
-      }
-      :deep(.arco-input[type="password"]:placeholder-shown) {
-        letter-spacing: 0px;
-        font-size: 18px;
-      }
-
-      :deep(.arco-input-clear-btn) {
-        visibility: inherit;
-        color: #fff;
-        font-weight: 900;
-      }
-      &:not(.acco-input-focus) {
-        :deep(.arco-input-icon-hover::before) {
-          background-color: var(--color-fill-4);
-        }
-        :deep(.arco-icon-hover){
-          color: #fff;
-        }
-        :deep(.arco-icon-hover::before) {
-          background-color: var(--color-fill-4);
-        }
-      }
-    }
-
-    .arco-input-wrapper.arco-input-focus,
-    .arco-input-wrapper:focus-within {
-      border-color: rgb(var(--primary-6));
-    }
-    .arco-input-wrapper.arco-input-error,
-    .arco-input-wrapper.arco-input-error:focus-within {
-      border-color: rgb(var(--danger-6));
-    }
 
     .submit {
       // height: 60px;

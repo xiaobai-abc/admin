@@ -32,16 +32,15 @@
         <FormItemLabel :error="formStatus[keys.code].message">
           验证码
         </FormItemLabel>
-        <a-input
-          allow-clear
-          class="input"
+        <FormInput
+          allow-clear 
           v-model="formData[keys.code]"
           placeholder="请输入验证码"
         >
           <template #suffix>
             <CodeButton></CodeButton>
           </template>
-        </a-input>
+        </FormInput>
       </a-form-item>
       <HandlerToggle></HandlerToggle>
       <a-form-item no-style>
@@ -58,6 +57,7 @@ import { ref, reactive } from "vue";
 import FormTitle from "./components/form-title.vue";
 import FormItemLabel from "./components/form-item-label.vue";
 import HandlerToggle from "./components/handler-toggle.vue";
+import FormInput from "./components/form-input.vue";
 import CodeButton from "./components/code-button.vue";
 import { formItemArres } from "./modules/form-item.js";
 const keys = {
@@ -142,8 +142,9 @@ const rules = {
       // height: 60px;
       height: 72px;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 18px;
       letter-spacing: 4px;
+      font-weight: 600;
     }
   }
 }

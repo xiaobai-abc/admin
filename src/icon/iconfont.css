@@ -1,0 +1,69 @@
+@font-face {
+  font-family: "iconfont";
+  src: url("iconfont.woff2") format("woff2"),
+    url("iconfont.woff") format("woff"), url("iconfont.ttf") format("truetype");
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-user:before {
+  content: "\e644";
+}
+
+.icon-screen:before {
+  content: "\e645";
+}
+
+.icon-client:before {
+  content: "\e646";
+}
+
+.icon-land:before {
+  content: "\e643";
+}
+
+.icon-eye-off:before {
+  content: "\e603";
+}
+
+.icon-eye-on:before {
+  content: "\e68d";
+}
+
+.icon-germplasm:before {
+  content: "\e640";
+}
+
+.icon-life-cycle:before {
+  content: "\e63f";
+}
+
+.icon-intelligent:before {
+  content: "\e641";
+}
+
+.icon-information:before {
+  content: "\e642";
+}
+
+.icon-dashboard:before {
+  content: "\e63e";
+}
+
+.icon-home:before {
+  content: "\e635";
+}
+
+.icon-notification:before {
+  content: "\e601";
+}
+
+.icon-settings:before {
+  content: "\e602";
+}

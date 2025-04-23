@@ -13,7 +13,7 @@ const germplasm = {
     {
       path: "breeding",
       name: "germplasm-breeding",
-      component: () => import("@/pages/germplasm/breeding.vue"),
+      component: () => import("@/pages/germplasm/breeding/list.vue"),
       meta: {
         title: "育种库"
       },
@@ -22,7 +22,7 @@ const germplasm = {
     {
       path: "variety",
       name: "germplasm-variety",
-      component: () => import("@/pages/germplasm/variety.vue"),
+      component: () => import("@/pages/germplasm/variety/list.vue"),
       meta: {
         title: "品种库"
       },
@@ -31,7 +31,7 @@ const germplasm = {
     {
       path: "knowledge",
       name: "germplasm-knowledge",
-      component: () => import("@/pages/germplasm/knowledge.vue"),
+      component: () => import("@/pages/germplasm/knowledge/list.vue"),
       meta: {
         title: "知识库"
       },

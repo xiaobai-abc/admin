@@ -41,8 +41,7 @@
         v-bind="formItemArres"
         :validate-status="formStatus[keys.password].status"
       >
-        <a-input-password
-          allow-clear
+        <a-input-password 
           class="input"
           v-model="formData[keys.password]"
           placeholder="请输入您的密码"
@@ -53,8 +52,7 @@
         v-bind="formItemArres"
         :validate-status="formStatus[keys.confirmPassword].status"
       >
-        <a-input-password
-          allow-clear
+        <a-input-password 
           class="input"
           v-model="formData[keys.confirmPassword]"
           placeholder="请再次确认您的密码"
@@ -71,10 +69,9 @@
 
 <script setup>
 import { ref, reactive, toRaw } from "vue";
-import FormTitle from "./components/form-title.vue";
-import FormItemLabel from "./components/form-item-label.vue";
-import CodeButton from "./components/code-button.vue";
-import HandlerToggle from "./components/handler-toggle.vue";
+import FormTitle from "./components/form-title.vue"; 
+import CodeButton from "./components/code-button.vue"; 
+import FormInput from "./components/form-input.vue";
 import { formItemArres } from "./modules/form-item.js";
 
 const keys = {
@@ -205,9 +202,10 @@ const rules = {
       // height: 60px;
       height: 72px;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 18px;
       letter-spacing: 4px;
       margin-top: 10px;
+      font-weight: 600;
     }
   }
 }

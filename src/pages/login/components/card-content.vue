@@ -2,7 +2,7 @@
   <div class="login-card">
     <img class="logo" src="@/assets/logo-info.svg" alt="觅视科技" />
     <h1 class="title">
-      欢迎注册
+      欢迎登录
       <br />
       淫羊藿育种育苗信息化管理系统
     </h1>
@@ -87,6 +87,7 @@ function getFileNameWithoutExt(path) {
     margin-top: 40px;
     margin-bottom: 24px;
     font-family: "jinbuti";
+    font-weight: 400;
   }
   .info {
     color: #4f4f4f;
