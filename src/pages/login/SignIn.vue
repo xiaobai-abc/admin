@@ -61,17 +61,24 @@ const rules = {
   .form {
     margin-top: 16px;
     .input {
-      height: 54px;
+      // height: 54px;
+      height: 64px;
       border-radius: 10px;
       background-color: transparent;
       border-color: #bdbdbd;
+      padding: 0 20px;
+      :deep(.arco-input) {
+        font-size: 18px;
+        padding: 0;
+      }
     }
     .arco-input-wrapper.arco-input-focus,
     .arco-input-wrapper:focus-within {
       border-color: rgb(var(--primary-6));
     }
     .submit {
-      height: 60px;
+      // height: 60px;
+      height: 72px;
       border-radius: 10px;
       font-size: 16px;
       letter-spacing: 4px;

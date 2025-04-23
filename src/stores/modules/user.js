@@ -5,6 +5,15 @@ import { store } from "@/stores";
 import { router, resetRouter } from "@/router";
 import { usePermissionStore } from "./permission";
 
+const SkipPermissions = import.meta.env.APP_SKIP_PERMISSIONS;
+// 是否跳过权限验证
+const isSkipPermissions = (() => {
+  if (!["true", "false"].includes(SkipPermissions)) {
+    return false;
+  }
+  return JSON.parse(SkipPermissions || "false");
+})();
+
 export const useUserStore = defineStore("app-user", {
   state: () => ({
     token: "",
@@ -51,17 +60,21 @@ export const useUserStore = defineStore("app-user", {
 
     // 接口 获取用户信息
     getUserInfoAction() {
-      return getUserInfo()
-        .then(
-          (data) => {
-            this.roleCode = 1;
-            this.setUserInfo(data);
-          },
-          (msg) => Promise.reject(msg || "获取用户信息失败")
-        )
-        // .catch((error) => {
-        //   this.logout();
-        // });
+      if (isSkipPermissions) {
+        this.roleCode = 1;
+        this.setUserInfo({});
+        return Promise.resolve({});
+      }
+      return getUserInfo().then(
+        (data) => {
+          this.roleCode = 1;
+          this.setUserInfo(data);
+        },
+        (msg) => Promise.reject(msg || "获取用户信息失败")
+      );
+      // .catch((error) => {
+      //   this.logout();
+      // });
     },
     // 退出登录
     async logout() {
@@ -82,6 +95,7 @@ export const useUserStore = defineStore("app-user", {
       }
     },
     getToken() {
+      if (isSkipPermissions) return "dev";
       return this.token || getAuthCache();
     }
   },

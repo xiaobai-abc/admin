@@ -11,7 +11,7 @@ import { ref, reactive } from "vue";
 <style lang="less" scoped>
 .handler-view {
   border: 1px solid red;
-  padding: 22px 20px;
+  padding: 26px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;

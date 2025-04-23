@@ -48,7 +48,7 @@ provide("handler", {
   align-items: center;
   .content {
     .form-bg {
-      width: 470px;
+      width: 550px;
       border-radius: 20px;
       background: #fff;
       box-shadow: 0px 4px 40px 20px rgba(0, 0, 0, 0.04);

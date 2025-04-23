@@ -35,7 +35,7 @@ export default defineConfig({
     vitePluginForArco({
       style: "css"
     }),
-    Inspect(),
+
     legacy({
       targets: browserslistConfig, //需要兼容的目标列表，可以设置多个
       additionalLegacyPolyfills: ["regenerator-runtime/runtime"],
@@ -59,7 +59,8 @@ export default defineConfig({
         "esnext.string.match-all"
       ]
     }),
-    vueDevTools()
+    vueDevTools(),
+    Inspect()
   ],
   resolve: {
     alias: [
