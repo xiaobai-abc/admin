@@ -4,6 +4,7 @@ import { getUserInfo, postLogin } from "@/api/user.js";
 import { store } from "@/stores";
 import { router, resetRouter } from "@/router";
 import { usePermissionStore } from "./permission";
+import { AllPermissions } from "@/auth/permissions";
 
 const SkipPermissions = import.meta.env.APP_SKIP_PERMISSIONS;
 // 是否跳过权限验证
@@ -14,7 +15,7 @@ const isSkipPermissions = (() => {
   return JSON.parse(SkipPermissions || "false");
 })();
 
-const defalutRoleCode = ["dashboard"]; // 使用默认的权限 仅共测试使用
+const defalutRoleCode = AllPermissions; // 使用默认的权限 全部权限 仅共测试使用
 
 export const useUserStore = defineStore("app-user", {
   state: () => ({

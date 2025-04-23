@@ -3,7 +3,7 @@ import { metaBreadcrumb } from "../util/routerMeta";
 
 const dashboard = {
   path: "/dashboard",
-  name: "Product",
+  name: "dashboard",
   component: LAYOUT,
   meta: {
     title: "数据看板",
@@ -12,7 +12,7 @@ const dashboard = {
   children: [
     {
       path: "index",
-      name: "ProductIndex",
+      name: "dashboard-index",
       component: () => import("@/pages/dashboard/index.vue"),
       children: []
     }

@@ -68,4 +68,9 @@ export const basicRoutes = [
 ];
 
 // 路由排序 菜单列表的排序
-export const menuOrderConfig = ["/dashboard"];
+export const menuOrderConfig = [
+  "/dashboard",
+  "/germplasm",
+  "/land",
+  "/information"
+];

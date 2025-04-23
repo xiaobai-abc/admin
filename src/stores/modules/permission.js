@@ -3,7 +3,6 @@ import { deepClone } from "@/utils/lib.js";
 import { isRouteIncluded } from "@/router/util/routeMatch.js";
 import { asyncRoutes, menuOrderConfig, DefaultRoute } from "@/router/routes";
 import { useUserStore } from "./user";
-import { PermissionsMap } from "@/auth/permissions.js";
 
 // 存储 路由 权限 菜单列表
 export const usePermissionStore = defineStore("app-permission", {
@@ -37,7 +36,6 @@ export const usePermissionStore = defineStore("app-permission", {
         console.warn("路由不是数组");
         return;
       }
-
       const result = [];
       [DefaultRoute, ...routes].forEach((route) => {
         // const root = route.path.slice(0);
@@ -84,11 +82,11 @@ export const usePermissionStore = defineStore("app-permission", {
       // 根据权限生成对应路由
       const permRoutesList = routesList.filter((route) => {
         const cleanPath = route.path?.split("/").join("");
-        const permChunk = PermissionsMap[cleanPath];
-        const hasIntersection = permChunk.some((item) =>
-          roleCode.includes(item)
-        );
-        return Array.isArray(permChunk) && hasIntersection;
+        return roleCode.includes(cleanPath);
+        // const permChunk = PermissionsMap[cleanPath];
+        // const hasIntersection =
+        //   permChunk && permChunk.some((item) => roleCode.includes(item));
+        // return Array.isArray(permChunk) && hasIntersection;
       });
 
       // 根据顺序进行排序
@@ -105,7 +103,6 @@ export const usePermissionStore = defineStore("app-permission", {
       } else {
         console.error("permission line:101", "menuOrderConfig is not Array");
       }
-
       this.transformRouteToMenu(deepClone(resultList));
 
       return resultList;
