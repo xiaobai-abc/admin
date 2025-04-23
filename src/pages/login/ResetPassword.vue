@@ -46,7 +46,6 @@
           class="input"
           v-model="formData[keys.password]"
           placeholder="请输入您的密码"
-          :invisible-button="false"
         />
       </a-form-item>
       <a-form-item
@@ -59,7 +58,6 @@
           class="input"
           v-model="formData[keys.confirmPassword]"
           placeholder="请再次确认您的密码"
-          :invisible-button="false"
         />
       </a-form-item>
       <a-form-item no-style>
@@ -157,12 +155,38 @@ const rules = {
         font-size: 18px;
         padding: 0;
       }
+      :deep(.arco-input::-ms-reveal) {
+        display: none;
+      }
+      :deep(.arco-input::-ms-clear) {
+        display: none;
+      }
+      :deep(.arco-input::-o-clear) {
+        display: none;
+      }
+
+      :deep(.arco-input[type="password"]) {
+        letter-spacing: 3px;
+        font-size: 24px;
+      }
+      :deep(.arco-input[type="password"]:placeholder-shown) {
+        letter-spacing: 0px;
+        font-size: 18px;
+      }
 
       :deep(.arco-input-clear-btn) {
-        visibility: inherit;
+        visibility: inherit; 
+        color: #fff;
+        font-weight: 900;
       }
       &:not(.acco-input-focus) {
         :deep(.arco-input-icon-hover::before) {
+          background-color: var(--color-fill-4);
+        }
+        :deep(.arco-icon-hover){
+          color: #fff;
+        }
+        :deep(.arco-icon-hover::before) {
           background-color: var(--color-fill-4);
         }
       }
