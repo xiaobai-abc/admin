@@ -8,6 +8,7 @@
       <slot name="handler"></slot>
     </div>
     <div
+      v-if="$slots.default"
       :class="{
         cardContent: !noStyle
       }"
@@ -36,11 +37,6 @@ const props = defineProps({
 
 <style lang="less" scoped>
 .card {
-  padding: 16px 20px;
-  border-radius: 4px;
-  background-color: var(--color-bg-3);
-  box-shadow: @boxShadow;
-  margin-bottom: 20px;
   .cardHead {
     display: flex;
     justify-content: space-between;
@@ -57,8 +53,8 @@ const props = defineProps({
     column-gap: 70px;
     row-gap: 20px;
     align-items: start;
-    margin-bottom: 20px;
     align-content: flex-start;
+    margin-bottom: 20px;
   }
   :deep(.input) {
     border: none;

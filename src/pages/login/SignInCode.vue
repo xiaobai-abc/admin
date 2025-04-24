@@ -17,9 +17,8 @@
         <FormItemLabel :error="formStatus[keys.phone].message">
           账号
         </FormItemLabel>
-        <a-input
+        <FormInput
           allow-clear
-          class="input"
           v-model="formData[keys.phone]"
           placeholder="请输入账号"
         />
@@ -33,7 +32,7 @@
           验证码
         </FormItemLabel>
         <FormInput
-          allow-clear 
+          allow-clear
           v-model="formData[keys.code]"
           placeholder="请输入验证码"
         >
@@ -107,36 +106,6 @@ const rules = {
 .sign-in-code-view {
   .form {
     margin-top: 16px;
-    .input {
-      // height: 54px;
-      height: 64px;
-      border-radius: 10px;
-      background-color: transparent;
-      border-color: #bdbdbd;
-      padding: 0 20px;
-      :deep(.arco-input) {
-        font-size: 18px;
-        padding: 0;
-      }
-
-      :deep(.arco-input-clear-btn) {
-        visibility: inherit;
-      }
-      &:not(.acco-input-focus) {
-        :deep(.arco-input-icon-hover::before) {
-          background-color: var(--color-fill-4);
-        }
-      }
-    }
-
-    .arco-input-wrapper.arco-input-focus,
-    .arco-input-wrapper:focus-within {
-      border-color: rgb(var(--primary-6));
-    }
-    .arco-input-wrapper.arco-input-error,
-    .arco-input-wrapper.arco-input-error:focus-within {
-      border-color: rgb(var(--danger-6));
-    }
 
     .submit {
       // height: 60px;

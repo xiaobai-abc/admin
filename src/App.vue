@@ -22,7 +22,7 @@ const route = useRoute();
 </template>
 
 <style scoped lang="less">
-@import url('https://at.alicdn.com/t/c/font_4902806_mc16weaa97.css?spm=a313x.manage_type_myprojects.i1.11.64013a81FcL2bm&file=font_4902806_mc16weaa97.css');
+@import url('https://at.alicdn.com/t/c/font_4902806_t3e9p9crhqm.css?spm=a313x.manage_type_myprojects.i1.11.7ff53a81UtLi9G&file=font_4902806_t3e9p9crhqm.css');
 #app {
   min-width: 1200px;
 }

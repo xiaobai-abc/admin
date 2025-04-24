@@ -34,8 +34,14 @@
         <FormInput
           password
           v-model="formData[keys.password]"
+          v-model:visibility="visibility"
           placeholder="请输入密码"
-        />
+          :invisible-button="false"
+        >
+          <template #suffix>
+            <InputSuffix :visibility="visibility"></InputSuffix>
+          </template>
+        </FormInput>
       </a-form-item>
       <HandlerToggle></HandlerToggle>
       <a-form-item no-style>
@@ -53,6 +59,7 @@ import FormTitle from "./components/form-title.vue";
 import FormItemLabel from "./components/form-item-label.vue";
 import HandlerToggle from "./components/handler-toggle.vue";
 import FormInput from "./components/form-input.vue";
+import InputSuffix from "./components/input-suffix.vue";
 import { formItemArres } from "./modules/form-item.js";
 
 const keys = {
@@ -64,6 +71,7 @@ const formData = reactive({
   [keys.username]: "admin",
   [keys.password]: "123456"
 });
+const visibility = ref(false);
 const formStatus = reactive({
   [keys.username]: {
     status: "",
