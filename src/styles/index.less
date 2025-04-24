@@ -6,6 +6,8 @@
 
 @import "./transition.less";
 
+@import "./global.less";
+
 html,
 body {
   line-height: 1;
@@ -53,43 +55,6 @@ body {
     }
   }
 
-  // card 多列布局 自适应
-  // .cardContent {
-  //   display: grid;
-  //   grid-template-columns: repeat(auto-fill, minmax(352px, 1fr));
-  //   column-gap: 70px;
-  //   // row-gap: 24px;
-  //   align-content: flex-start;
-  //   margin-bottom: 20px;
-  // }
+
 }
 
-// 结果页撑满页面
-.result {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  background-color: var(--color-bg-1);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  inset: 0 0 0 0;
-  z-index: 199;
-}
-
-// 列表页面的通用背景样式
-.page-view {
-  background-color: @pageBg;
-  padding: 0 14px 0;
-  overflow: hidden;
-  color: @textColor2;
-}
-
-.action-view {
-  padding-bottom: 40px;
-  padding: 16px 20px;
-  border-radius: 4px;
-  background-color: var(--color-bg-3);
-  box-shadow: @boxShadow; 
-}

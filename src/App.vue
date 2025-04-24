@@ -4,7 +4,7 @@ import ThemeConfig from "@/components/ThemeConfig/index.vue";
 import { useUserStore } from "@/stores/modules/user.js";
 import { useRoute } from "vue-router";
 const userStore = useUserStore();
-const route = useRoute(); 
+const route = useRoute();
 </script>
 
 <template>
@@ -12,7 +12,9 @@ const route = useRoute();
     :loading="!userStore.lastUpdateTime && route.path !== '/login'"
   ></CustomLoading>
   <ThemeConfig></ThemeConfig>
-  <RouterView />
+  <a-config-provider size="large">
+    <RouterView />
+  </a-config-provider>
   <Teleport to="body">
     <div class="hiddenDiv">
       <!-- 用于复制 -->
@@ -22,7 +24,7 @@ const route = useRoute();
 </template>
 
 <style scoped lang="less">
-@import url('https://at.alicdn.com/t/c/font_4902806_t3e9p9crhqm.css?spm=a313x.manage_type_myprojects.i1.11.7ff53a81UtLi9G&file=font_4902806_t3e9p9crhqm.css');
+@import url("https://at.alicdn.com/t/c/font_4902806_t3e9p9crhqm.css?spm=a313x.manage_type_myprojects.i1.11.7ff53a81UtLi9G&file=font_4902806_t3e9p9crhqm.css");
 #app {
   min-width: 1200px;
 }

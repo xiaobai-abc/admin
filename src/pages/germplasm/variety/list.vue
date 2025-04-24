@@ -1,11 +1,6 @@
 <template>
   <div class="page-view">
-    <SimpleParams
-      title="数据列表"
-      :model="params"
-      :pick="originColumn"
-      @handler="onParamsHandler"
-    >
+    <SimpleParams title="数据列表" :model="params" @handler="onParamsHandler">
       <template #more>
         <a-popover
           trigger="click"
@@ -37,7 +32,7 @@
           </template>
         </a-popover>
         <a-button
-          @click="router.push('/device/list/add')"
+          @click="router.push('/germplasm/variety/add')"
           class="-enter-x"
           style="margin-left: 16px"
           type="primary"

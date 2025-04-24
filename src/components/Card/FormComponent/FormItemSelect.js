@@ -22,13 +22,20 @@ export default function (formModel = {}, options = {}, itemProps = {}) {
 
     return h(
       FormItem,
-      { label, field, rules: requiredRules(hintLabel), ...itemProps, ...prop },
+      {
+        label,
+        field,
+        rules: requiredRules(hintLabel),
+        class: "ms-form-item",
+        ...itemProps,
+        ...prop
+      },
       {
         default: () => {
           if (options.readonly)
             return h(Input, {
               placeholder: hintLabel,
-              class: "input",
+              class: "ms-input",
               modelValue: String(get()),
               readonly: true
             });
@@ -38,6 +45,7 @@ export default function (formModel = {}, options = {}, itemProps = {}) {
             {
               placeholder: hintLabel,
               modelValue: get(),
+              class: "ms-select",
               "onUpdate:modelValue": (e) => !options.readonly && set(e),
               ...options,
               ...(prop.selectProps || {})

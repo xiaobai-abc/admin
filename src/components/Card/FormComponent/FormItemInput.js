@@ -22,12 +22,19 @@ export default function (formModel = {}, options = {}, itemProps = {}) {
 
     return h(
       FormItem,
-      { label, field, rules: requiredRules(hintLabel), ...itemProps, ...prop },
+      {
+        label,
+        field,
+        rules: requiredRules(hintLabel),
+        class: "ms-form-item",
+        ...itemProps,
+        ...prop
+      },
       {
         default: () =>
           h(Input, {
             placeholder: hintLabel,
-            class: "input",
+            class: "ms-input",
             modelValue: get(),
             "onUpdate:modelValue": (e) => !options.readonly && set(e),
             ...options,

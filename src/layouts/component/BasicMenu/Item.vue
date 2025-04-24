@@ -4,7 +4,8 @@
       <template #icon>
         <i :class="`iconfont icon-${item.icon}`" style="font-size: 18px"></i>
       </template>
-      {{ item.label }}
+      <span style="font-size: 18px">{{ item.label }}</span>
+      <!-- {{ item.label }} -->
     </a-menu-item>
   </template>
   <template v-else>
@@ -12,7 +13,10 @@
       <template #icon>
         <i :class="`iconfont icon-${item.icon}`" style="font-size: 18px"></i>
       </template>
-      <template #title>{{ item.label }}</template>
+      <template #title>
+        <span style="font-size: 18px">{{ item.label }}</span>
+        <!-- {{ item.label }} -->
+      </template>
       <MenuItem
         @selectMenu="selectMenu"
         v-for="items in item.children"
