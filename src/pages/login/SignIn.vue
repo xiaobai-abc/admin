@@ -18,7 +18,6 @@
           账号
         </FormItemLabel>
         <FormInput
-          allow-clear
           v-model="formData[keys.username]"
           placeholder="请输入账号"
         ></FormInput>
@@ -34,13 +33,8 @@
         <FormInput
           password
           v-model="formData[keys.password]"
-          v-model:visibility="visibility"
           placeholder="请输入密码"
-          :invisible-button="false"
         >
-          <template #suffix>
-            <InputSuffix :visibility="visibility"></InputSuffix>
-          </template>
         </FormInput>
       </a-form-item>
       <HandlerToggle></HandlerToggle>
@@ -71,7 +65,6 @@ const formData = reactive({
   [keys.username]: "admin",
   [keys.password]: "123456"
 });
-const visibility = ref(false);
 const formStatus = reactive({
   [keys.username]: {
     status: "",

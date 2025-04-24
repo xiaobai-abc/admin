@@ -14,9 +14,7 @@
         v-bind="formItemArres"
         :validate-status="formStatus[keys.username].status"
       >
-        <a-input
-          allow-clear
-          class="input"
+        <FormInput
           v-model="formData[keys.username]"
           placeholder="请输入您的账号"
         />
@@ -26,23 +24,19 @@
         v-bind="formItemArres"
         :validate-status="formStatus[keys.code].status"
       >
-        <a-input
-          class="input"
-          v-model="formData[keys.code]"
-          placeholder="请输入验证码"
-        >
+        <FormInput v-model="formData[keys.code]" placeholder="请输入验证码">
           <template #suffix>
             <CodeButton></CodeButton>
           </template>
-        </a-input>
+        </FormInput>
       </a-form-item>
       <a-form-item
         :field="keys.password"
         v-bind="formItemArres"
         :validate-status="formStatus[keys.password].status"
       >
-        <a-input-password 
-          class="input"
+        <FormInput
+          password
           v-model="formData[keys.password]"
           placeholder="请输入您的密码"
         />
@@ -52,8 +46,8 @@
         v-bind="formItemArres"
         :validate-status="formStatus[keys.confirmPassword].status"
       >
-        <a-input-password 
-          class="input"
+        <FormInput
+          password
           v-model="formData[keys.confirmPassword]"
           placeholder="请再次确认您的密码"
         />
@@ -69,8 +63,8 @@
 
 <script setup>
 import { ref, reactive, toRaw } from "vue";
-import FormTitle from "./components/form-title.vue"; 
-import CodeButton from "./components/code-button.vue"; 
+import FormTitle from "./components/form-title.vue";
+import CodeButton from "./components/code-button.vue";
 import FormInput from "./components/form-input.vue";
 import { formItemArres } from "./modules/form-item.js";
 
@@ -141,63 +135,8 @@ const rules = {
   .form {
     padding-top: 40px;
     .input {
-      // height: 54px;
       margin-bottom: 28px;
-      height: 64px;
-      border-radius: 10px;
-      background-color: transparent;
-      border-color: #bdbdbd;
-      padding: 0 20px;
-      :deep(.arco-input) {
-        font-size: 18px;
-        padding: 0;
-      }
-      :deep(.arco-input::-ms-reveal) {
-        display: none;
-      }
-      :deep(.arco-input::-ms-clear) {
-        display: none;
-      }
-      :deep(.arco-input::-o-clear) {
-        display: none;
-      }
-
-      :deep(.arco-input[type="password"]) {
-        letter-spacing: 3px;
-        font-size: 24px;
-      }
-      :deep(.arco-input[type="password"]:placeholder-shown) {
-        letter-spacing: 0px;
-        font-size: 18px;
-      }
-
-      :deep(.arco-input-clear-btn) {
-        visibility: inherit; 
-        color: #fff;
-        font-weight: 900;
-      }
-      &:not(.acco-input-focus) {
-        :deep(.arco-input-icon-hover::before) {
-          background-color: var(--color-fill-4);
-        }
-        :deep(.arco-icon-hover){
-          color: #fff;
-        }
-        :deep(.arco-icon-hover::before) {
-          background-color: var(--color-fill-4);
-        }
-      }
     }
-
-    .arco-input-wrapper.arco-input-focus,
-    .arco-input-wrapper:focus-within {
-      border-color: rgb(var(--primary-6));
-    }
-    .arco-input-wrapper.arco-input-error,
-    .arco-input-wrapper.arco-input-error:focus-within {
-      border-color: rgb(var(--danger-6));
-    }
-
     .submit {
       // height: 60px;
       height: 72px;

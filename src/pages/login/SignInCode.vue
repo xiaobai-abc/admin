@@ -17,11 +17,7 @@
         <FormItemLabel :error="formStatus[keys.phone].message">
           账号
         </FormItemLabel>
-        <FormInput
-          allow-clear
-          v-model="formData[keys.phone]"
-          placeholder="请输入账号"
-        />
+        <FormInput v-model="formData[keys.phone]" placeholder="请输入账号" />
       </a-form-item>
       <a-form-item
         :field="keys.code"
@@ -31,11 +27,7 @@
         <FormItemLabel :error="formStatus[keys.code].message">
           验证码
         </FormItemLabel>
-        <FormInput
-          allow-clear
-          v-model="formData[keys.code]"
-          placeholder="请输入验证码"
-        >
+        <FormInput v-model="formData[keys.code]" placeholder="请输入验证码">
           <template #suffix>
             <CodeButton></CodeButton>
           </template>

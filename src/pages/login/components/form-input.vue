@@ -1,12 +1,42 @@
 <template>
-  <a-input v-if="!password" allow-clear class="input">
+  <a-input v-if="!password" class="input">
     <template v-for="(item, key) in $slots" #[key]>
       <slot :name="key"></slot>
     </template>
+    <template #suffix>
+      <div class="suffix">
+        <i
+          v-if="$attrs.modelValue"
+          @click="$emit('update:modelValue', '')"
+          class="iconfont icon-arrow-close icon"
+        ></i>
+      </div>
+    </template>
   </a-input>
-  <a-input-password v-else class="input">
+  <a-input-password
+    v-else
+    class="input"
+    :invisible-button="false"
+    v-model:visibility="visibility"
+  >
     <template v-for="(item, key) in $slots" #[key]>
       <slot :name="key"></slot>
+    </template>
+    <template #suffix>
+      <div class="suffix">
+        <!-- 输入框的后缀 -->
+        <i
+          v-if="$attrs.modelValue"
+          class="iconfont icon-eye"
+          :class="[visibility ? 'icon-eye-off' : 'icon-eye-on']"
+          @click="visibility = !visibility"
+        ></i>
+        <i
+          v-if="$attrs.modelValue"
+          @click="$emit('update:modelValue', '')"
+          class="iconfont icon-arrow-close icon"
+        ></i>
+      </div>
     </template>
   </a-input-password>
 </template>
@@ -19,6 +49,7 @@ const props = defineProps({
     default: false
   }
 });
+const visibility = ref(true);
 </script>
 
 <style lang="less" scoped>
@@ -28,7 +59,7 @@ const props = defineProps({
   border-radius: 10px;
   background-color: transparent;
   border-color: #bdbdbd;
-  padding: 0 20px;
+  padding: 0 20px; 
   :deep(.arco-input) {
     font-size: 18px;
     padding: 0;
@@ -76,5 +107,19 @@ const props = defineProps({
 .arco-input-wrapper.arco-input-error,
 .arco-input-wrapper.arco-input-error:focus-within {
   border-color: rgb(var(--danger-6));
+}
+
+.suffix {
+  display: flex;
+  align-items: center;
+  .iconfont {
+    cursor: pointer;
+    color: #bdbdbd;
+    font-size: 20px;
+  }
+  .icon-eye {
+    margin-right: 12px;
+    font-size: 24px;
+  }
 }
 </style>
