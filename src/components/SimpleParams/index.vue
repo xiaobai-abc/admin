@@ -6,39 +6,37 @@
       <div class="btnUse">
         <a-button
           v-if="model"
-          :class="{ lightBlueBtn: showSearch }"
+          :class="{ activeBtn: showSearch }"
           class="-enter-x"
           @click="showSearch = !showSearch"
         >
           <template #icon>
             <icon-search />
           </template>
-          检索
+          筛选
         </a-button>
         <slot name="more"></slot>
       </div>
     </div>
 
     <div class="searchView ms-params-view" v-if="model">
-      <a-form :model="{}" style="display: block">
+      <a-form :model="model || {}" ref="formRef" style="display: block">
         <div class="form-view">
           <div class="paramsList">
-            <a-form class="form" :model="model || {}" ref="formRef">
-              <slot name="params" :onSearch="onSearch"> </slot>
-            </a-form>
+            <slot name="params" :onSearch="onSearch"> </slot>
           </div>
           <div class="hr"></div>
           <div class="handler">
             <a-space direction="horizontal" :size="27">
               <a-button
                 style="height: 50px; border-radius: 4px; font-size: 18px"
-                @click="emits('handler', 'refresh')"
+                @click="$refs.formRef.resetFields()"
               >
                 重置
               </a-button>
               <a-button
                 style="height: 50px; border-radius: 4px; font-size: 18px"
-                html-type="submit"
+                @click="onSearch"
                 class="lightYellowBtn"
               >
                 确认
@@ -68,9 +66,8 @@ const showSearch = ref(false); //是否展示搜索条件
 function onSearch() {
   formRef.value
     .validate()
-    .then(() => {
+    .then((e) => {
       emits("handler", "search", toRaw(props.model));
-      // emits("handler", "search", toRaw(props.model));
     })
     .catch(() => {});
 }
@@ -118,6 +115,16 @@ function onSearch() {
           color: #0054f7;
         }
       }
+      .activeBtn {
+        // background-color: #3bac65;
+        // color: #fff;
+
+        // &:hover {
+        //   background-color: #2c834c;
+        // }
+        background-color: #3bac65;
+        color: #fff;
+      }
     }
   }
 
@@ -148,14 +155,12 @@ function onSearch() {
     }
     .paramsList {
       flex: 1;
-      .form {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
-        // grid-template-rows: repeat(auto-fill,28px);
-        // justify-items: end;
-        grid-gap: 16px 25px;
-        align-content: flex-start;
-      }
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      // grid-template-rows: repeat(auto-fill,28px);
+      // justify-items: end;
+      grid-gap: 16px 25px;
+      align-content: flex-start;
 
       .gridItem {
         width: 100%;
