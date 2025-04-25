@@ -49,7 +49,7 @@
       <div class="item">
         <div>
           <img
-            src="@/assets/logo.png"
+            src="@/assets/logo.svg"
             :style="{
               filter: `hue-rotate(${logoHUESlider}deg)`
             }"

@@ -5,8 +5,9 @@
 .@{prefix} {
   // 多列布局 自适应
   &-grid-content {
+    --min: 352px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(352px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(var(--min), 1fr));
     column-gap: 70px;
     // row-gap: 24px;
     align-content: flex-start;
@@ -14,8 +15,8 @@
   }
   &-input {
     height: 56px;
-    padding: 12px;
-    .arco-input.arco-input-size-medium {
+    padding: 0 12px;
+    .arco-input {
       padding: 0;
       line-height: 1;
     }
@@ -59,7 +60,14 @@
   }
 }
 
-
+// 添加全局变量
+:root {
+  --font-size: 18px; // 当前页面所有字体大小
+  --font-size-1: 16px; // 当前页面所有字体大小
+  --color-1: #4f4f4f; // 其他默认字体颜色
+  --color-2: #333; //
+  --color-3: #828282;
+}
 
 // 结果页撑满页面
 .result {
@@ -89,4 +97,20 @@
   border-radius: 4px;
   background-color: var(--color-bg-3);
   box-shadow: @boxShadow;
+}
+
+.arco-btn-text {
+  // &.arco-btn-status-normal {
+  //   // font-size: 16px;
+  //   color: #4f4f4f;
+  //   font-size: 18px;
+  // }
+  // 编辑页面的返回按钮
+  &.ms-back {
+    color: var(--color-2);
+    font-size: var(--font-size);
+  }
+  &.ms-back:hover {
+    color: var(--color-2);
+  }
 }

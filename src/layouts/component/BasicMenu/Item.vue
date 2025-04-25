@@ -4,7 +4,7 @@
       <template #icon>
         <i :class="`iconfont icon-${item.icon}`" style="font-size: 18px"></i>
       </template>
-      <span style="font-size: 18px">{{ item.label }}</span>
+      <span class="menu-title">{{ item.label }}</span>
       <!-- {{ item.label }} -->
     </a-menu-item>
   </template>
@@ -14,7 +14,7 @@
         <i :class="`iconfont icon-${item.icon}`" style="font-size: 18px"></i>
       </template>
       <template #title>
-        <span style="font-size: 18px">{{ item.label }}</span>
+        <span class="menu-title">{{ item.label }}</span>
         <!-- {{ item.label }} -->
       </template>
       <MenuItem
@@ -53,5 +53,9 @@ function selectMenu(item) {
 <style lang="less">
 .arco-menu-indent {
   width: 18px;
+}
+.menu-title {
+  font-size: var(--font-size);
+  color: var(--color-1);
 }
 </style>

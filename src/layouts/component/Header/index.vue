@@ -10,7 +10,7 @@
       <img
         class="img"
         :style="{ filter: `hue-rotate(${filterHUEdeg}deg)` }"
-        src="@/assets/logo.png"
+        src="@/assets/logo.svg"
         title="你居然会看我"
       />
     </div>
@@ -39,7 +39,6 @@ import Setting from "./Setting.vue";
 import { useThemeStore } from "@/stores/modules/theme.js";
 import { useUserStore } from "@/stores/modules/user.js";
 import { handlerDriver } from "./driverSteps.js";
- 
 
 const themeStore = useThemeStore();
 const userStore = useUserStore();
@@ -67,8 +66,8 @@ const filterHUEdeg = computed(() => {
   .logo {
     filter: hue-rotate(0deg);
     .img {
-      width: 107px;
-      height: 26px;
+      // width: 107px;
+      height: 40px;
     }
   }
 

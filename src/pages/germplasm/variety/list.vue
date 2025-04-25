@@ -41,7 +41,7 @@
         </a-button>
       </template>
       <template #params="{ onSearch }">
-        <ParamsVue :model="params" @search="onSearch"></ParamsVue>
+        <!-- <ParamsVue :model="params" @search="onSearch"></ParamsVue> -->
       </template>
     </SimpleParams>
     <SimpleTable
@@ -68,7 +68,7 @@
 import { ref, reactive, toRaw, computed, h } from "vue";
 import { Message, Modal } from "@arco-design/web-vue";
 import SimpleParams from "@/components/SimpleParams/index.vue";
-import ParamsVue from "./components/ParamsVue.vue";
+// import ParamsVue from "./components/ParamsVue.vue";
 import {
   convertArrayToObject,
   filterFun

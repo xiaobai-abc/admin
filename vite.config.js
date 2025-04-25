@@ -96,12 +96,13 @@ export default defineConfig({
         chunkFileNames: "js/[name]-chunk-[hash].js",
         // assetFileNames: "css/[name]-[hash][extname]",
         assetFileNames(assetInfo) {
-          console.log(assetInfo.names);
-          if (assetInfo.names.endsWith(".css")) {
+          const names = assetInfo.names;
+          const name = names[0];
+          if (name.endsWith(".css")) {
             return "css/[name]-[hash][extname]";
           }
           const imgExts = ["png", "jpg", "jpeg", "gif", "svg"];
-          if (imgExts.some((ext) => assetInfo.names.endsWith(ext))) {
+          if (imgExts.some((ext) => name.endsWith(ext))) {
             return "imgs/[name]-[hash][extname]";
           }
           return "assets/[name]-[hash][extname]";

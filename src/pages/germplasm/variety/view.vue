@@ -1,71 +1,36 @@
 <template>
   <div class="action-view">
-    <a-form :model="params" layout="vertical" ref="formRef">
-      <Card title="添加品种" style="margin-bottom: 0">
+    <Form :model="params" ref="formRef">
+      <!-- <a-form-item></a-form-item> -->
+      <TitleBar title="添加品种">
         <template #handler>
-          <a-button type="text">返回列表</a-button>
+          <a-button class="ms-back" type="text">返回列表</a-button>
         </template>
-      </Card>
-      <Card title="生态环境信息">
-        <FormItemInput field="name" label="设备名称"> </FormItemInput>
-        <FormItemInput field="name" label="设备名称"> </FormItemInput>
-        <FormItemSelect
-          label="设备类型"
-          field="type"
-          :selectProps="{
-            loading: false,
-            fieldNames: { label: 'name', value: 'id' },
-            options: [
-              {
-                id: 1,
-                name: '瓜果'
-              }
-            ]
-          }"
-        >
-        </FormItemSelect>
-        <FormItemSelect
-          label="设备类型"
-          field="type"
-          :selectProps="{
-            loading: false,
-            fieldNames: { label: 'name', value: 'id' },
-            options: [
-              {
-                id: 1,
-                name: '瓜果'
-              }
-            ]
-          }"
-        >
-        </FormItemSelect>
-        <FormItemSelect
-          label="设备类型"
-          field="type"
-          :selectProps="{
-            loading: false,
-            fieldNames: { label: 'name', value: 'id' },
-            options: [
-              {
-                id: 1,
-                name: '瓜果'
-              }
-            ]
-          }"
-        >
-        </FormItemSelect>
-      </Card>
-    </a-form>
-    <HanderBar  
-      :reset-button="viewType == 'add'"
-      
-    ></HanderBar>
+      </TitleBar>
+      <Grid>
+        <FormInput label="种名" field="spname" v-model="params.spname">
+        </FormInput>
+        <FormInput label="学名" field="scname" v-model="params.scname">
+        </FormInput>
+        <FormSelect
+          :options="optionsa"
+          :fieldNames="{ label: 'name', value: 'id' }"
+          v-model="params.classify"
+          label="分类"
+          field="classify"
+        ></FormSelect>
+      </Grid>
+      <Grid title="生态环境信息"> </Grid>
+    </Form>
+    {{ params }}
+    <HanderBar @submit="onSubmit" :reset-button="viewType == 'add'"></HanderBar>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive, toRaw, h, computed } from "vue";
-import { Card, publicFormItemGenerate } from "@/components/Card/index.js";
+import { Grid, TitleBar } from "@/components/Grid";
+import { FormInput, Form, FormSelect } from "@/components/Form/index.js";
 import HanderBar from "@/components/HanderBar/index.vue";
 import { useRouter, useRoute } from "vue-router";
 // import { postAddDevice, getDeviceDetail, postEditDevice } from "./api/index";
@@ -74,28 +39,12 @@ import { useRouter, useRoute } from "vue-router";
 import { Message } from "@arco-design/web-vue";
 
 const params = reactive({
-  name: "",
-  type: "",
-  price: "",
-  remark: "", //备注
-  detail: "", // 描述
-  main_images: [
-    // {
-    //   sort : 1,
-    //   url : ""
-    // }
-  ],
-  tags: [], // 标签
-  info: [
-    // {
-    //   key: "",
-    //   value: "",
-    //   remark: "",
-    // },
-  ]
+  spname: "",
+  scname: "",
+  classify: ""
 });
 
-const formRef = ref(null);
+const formRef = ref();
 const route = useRoute();
 const router = useRouter();
 const submitLoading = ref(false);
@@ -103,23 +52,21 @@ const resultStatus = ref(null);
 const viewType = route.params.action; // add edit detail
 const isReadOnly = computed(() => viewType == "detail");
 
+const optionsa = [
+  {
+    id: 1,
+    name: "asd"
+  }
+];
 (function () {
   // 初始化获取详情数据
   //   viewType != "detail" && onGetTypeOptions();
 })();
 
-const { FormItemInput, FormItemSelect, FormItemMention } =
-  publicFormItemGenerate(params, {
-    inputProps: {
-      readonly: isReadOnly.value
-    },
-    selectProps: {
-      readonly: isReadOnly.value
-    },
-    mentionProps: {
-      readonly: isReadOnly.value
-    }
-  });
+// 点击提交
+function onSubmit() {
+  formRef.value.validate().then((e) => {});
+}
 </script>
 
 <style lang="less" scoped></style>
