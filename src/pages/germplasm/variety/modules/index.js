@@ -45,6 +45,7 @@ export const columnGetUp = [
 
 // 设备参数 搜索的参数
 export const searchParams = {
-  name: "",
-  type: ""
+  spname: "",
+  scname: "",
+  where: ""
 };

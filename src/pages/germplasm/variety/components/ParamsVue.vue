@@ -1,42 +1,51 @@
 <template>
-  <!-- 参数列表 -->
-  <FormItemInput field="name" label="设备名称"></FormItemInput>
-  <FormItemSelect
-    label="设备类型"
-    field="type"
-    :selectProps="{
-      fieldNames: {
-        label: 'name',
-        value: 'id'
-      },
-      laoding: deviceType.loading,
-      options: deviceType.options
-    }"
-  ></FormItemSelect>
+  <SearchInput
+    label="种名"
+    field="spname"
+    v-model="model.spname"
+    @pressEnter="handerSearch"
+  ></SearchInput>
+  <SearchInput
+    label="学名"
+    field="scname"
+    v-model="model.scname"
+    @pressEnter="handerSearch"
+  ></SearchInput>
+  <SearchSelect
+    label="产地"
+    field="where"
+    v-model="model.where"
+    :options="[
+      {
+        label: '中国',
+        value: '1'
+      }
+    ]"
+    @change="handerSearch"
+  ></SearchSelect>
+  <SearchSelect
+    label="采集时间"
+    field="where"
+    v-model="model.where"
+    :options="[
+      {
+        label: '中国',
+        value: '1'
+      }
+    ]"
+    @change="handerSearch"
+  ></SearchSelect>
 </template>
 
 <script setup>
 import { ref, reactive } from "vue";
-import { publicFormItemGenerate } from "@/components/Card/index.js";
+import { SearchInput, SearchSelect } from "@/components/SearchBar";
 
 const emits = defineEmits(["search"]);
 const props = defineProps({
   model: {
     type: Object,
     default: () => {}
-  }
-});
-const { FormItemInput, FormItemSelect } = publicFormItemGenerate(props.model, {
-  params: true,
-  inputProps: {
-    onPressEnter: handerSearch,
-    onClear: handerSearch,
-    allowClear: true
-  },
-  selectProps: {
-    onChange: handerSearch,
-    onClear: handerSearch,
-    allowClear: true
   }
 });
 

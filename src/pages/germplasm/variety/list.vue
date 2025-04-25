@@ -1,6 +1,6 @@
 <template>
   <div class="page-view">
-    <SimpleParams title="数据列表" :model="params" @handler="onParamsHandler">
+    <SearchBar title="数据列表" :model="params" @handler="onParamsHandler">
       <template #more>
         <a-popover
           trigger="click"
@@ -41,9 +41,10 @@
         </a-button>
       </template>
       <template #params="{ onSearch }">
-        <!-- <ParamsVue :model="params" @search="onSearch"></ParamsVue> -->
+        <ParamsVue :model="params" @search="onSearch"></ParamsVue>
       </template>
-    </SimpleParams>
+    </SearchBar>
+    {{ params }}
     <SimpleTable
       class="-enter-y"
       :loading="loading.table"
@@ -67,12 +68,8 @@
 <script setup>
 import { ref, reactive, toRaw, computed, h } from "vue";
 import { Message, Modal } from "@arco-design/web-vue";
-import SimpleParams from "@/components/SimpleParams/index.vue";
-// import ParamsVue from "./components/ParamsVue.vue";
-import {
-  convertArrayToObject,
-  filterFun
-} from "@/components/SimpleParams/helper.js";
+import { SearchBar } from "@/components/SearchBar";
+import ParamsVue from "./components/ParamsVue.vue";
 import SimpleTable from "@/components/SimpleTable/index.vue";
 import { columnGetUp, searchParams } from "./modules/index.js";
 import { useRouter, useRoute } from "vue-router";
@@ -142,7 +139,8 @@ function onParamsHandler(type, formParams) {
         page: current,
         page_count: pageSize
       });
-      initializeData();
+      console.log(toRaw(params));
+      // initializeData();
       break;
     case "refresh":
       initializeData();

@@ -17,7 +17,7 @@
           :fieldNames="{ label: 'name', value: 'id' }"
           v-model="params.classify"
           label="分类"
-          field="classify"
+          field="classify" 
         ></FormSelect>
       </Grid>
       <Grid title="生态环境信息"> </Grid>

@@ -20,7 +20,12 @@
     </div>
 
     <div class="searchView ms-params-view" v-if="model">
-      <a-form :model="model || {}" ref="formRef" style="display: block">
+      <a-form
+        :model="model || {}"
+        auto-label-width
+        ref="formRef"
+        style="display: block"
+      >
         <div class="form-view">
           <div class="paramsList">
             <slot name="params" :onSearch="onSearch"> </slot>

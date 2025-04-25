@@ -1,5 +1,5 @@
 <template>
-  <FormItem :rules="rules">
+  <FormItem :rules="rules" :field="field">
     <ArcoInput
       v-if="readonly"
       class="ms-input"
@@ -36,7 +36,9 @@ import FormItem from "./FormItem.vue";
 import { requiredRules } from "./rules";
 import { Select as ArcoSelect, Input as ArcoInput } from "@arco-design/web-vue";
 import { useForm } from "./hooks/useForm";
+
 const props = defineProps({
+  field: String,
   label: String,
   placeholder: String,
   readonly: Boolean,
@@ -48,7 +50,7 @@ const emits = defineEmits(["update:modelValue"]);
 const { validateFields } = useForm();
 const hintLabel = (() => {
   if (props.readonly) return "未选择" + props.label;
-  return "请选择" + props.label;
+  return props.placeholder || "请选择" + props.label;
 })();
 const rules = requiredRules(hintLabel);
 function onSelectChange(e, field) {
