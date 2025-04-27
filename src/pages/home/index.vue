@@ -53,7 +53,7 @@
         </a-space>
       </a-space>
       <a-space class="rightView">
-        <img class="logo" src="@/assets/logo.png" alt="" />
+        <img class="logo" src="@/assets/logo.svg" alt="" />
         <div class="colorBox" :style="{ background: boxBg }"></div>
         <a-input-number v-model="deg" :min="0" :max="360" @change="degChange" />
       </a-space>

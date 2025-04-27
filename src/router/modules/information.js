@@ -6,7 +6,7 @@ const information = {
   name: "information",
   component: LAYOUT,
   meta: {
-    title: "信息化",
+    title: "信息化管理",
     icon: "information"
   },
   children: [
@@ -14,6 +14,9 @@ const information = {
       path: "list",
       name: "information-list",
       component: () => import("@/pages/information/list.vue"),
+      meta: {
+        title: "设备列表"
+      },
       children: [
         {
           path: ":action",

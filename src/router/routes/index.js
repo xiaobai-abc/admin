@@ -34,7 +34,8 @@ export const DefaultRoute = {
   component: LAYOUT,
   meta: {
     title: BASEHOME_TITLE,
-    icon: "home"
+    icon: "home",
+    type : "alone", // 代表当前路由不需要展开
   },
   redirect: "/home/index",
   children: [
@@ -72,5 +73,10 @@ export const menuOrderConfig = [
   "/dashboard",
   "/germplasm",
   "/land",
-  "/information"
+  "/information",
+  "/intelligent",
+  "/life-cycle",
+  "/customer",
+  "/user-management",
+  "/data-screen"
 ];

@@ -14,6 +14,9 @@ const dashboard = {
       path: "index",
       name: "dashboard-index",
       component: () => import("@/pages/dashboard/index.vue"),
+      meta: {
+        title: "看板"
+      },
       children: []
     }
   ]

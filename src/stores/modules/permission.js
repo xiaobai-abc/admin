@@ -40,34 +40,38 @@ export const usePermissionStore = defineStore("app-permission", {
       [DefaultRoute, ...routes].forEach((route) => {
         // const root = route.path.slice(0);
 
-        const { meta: routeMeta, children: routeChildren } = route;
-        if (routeMeta?.ignoreMenu) return;
+        const { meta: routeMeta = {}, children: routeChildren } = route;
+        if (routeMeta.ignoreMenu) return;
         const block = {
-          label: routeMeta?.title,
+          label: routeMeta.title,
           path: route.path,
           name: route.name,
-          icon: routeMeta?.icon
+          icon: routeMeta.icon
         };
-
-        if (Array.isArray(routeChildren) && routeChildren.length) {
+        const children = [];
+        if (routeMeta.type === "alone") {
           const firstChildren = routeChildren[0] || {};
-
-          // if (firstChildren.path !== "") {
-          if (routeChildren.length > 1) {
-            const children = [];
-            routeChildren.forEach((item) => {
-              children.push({
-                label: item.meta?.title,
-                name: item.name,
-                path: `${route.path}/${item.path}`,
-                full: item.path
-              });
+          block.path = `${route.path}/${firstChildren.path}`;
+        } else {
+          routeChildren.forEach((item) => {
+            children.push({
+              label: item.meta?.title,
+              name: item.name,
+              path: `${route.path}/${item.path}`,
+              full: item.path
             });
-            block.children = children;
-          } else {
-            block.path = `${route.path}/${firstChildren.path}`;
-          }
+          });
+          block.children = children;
         }
+        // if (Array.isArray(routeChildren) && routeChildren.length) {
+        //   console.log(routeChildren);
+        //   if (routeChildren.length > 1) {
+
+        //   } else {
+        //     const firstChildren = routeChildren[0] || {};
+        //     block.path = `${route.path}/${firstChildren.path}`;
+        //   }
+        // }
         result.push(block);
       });
 
