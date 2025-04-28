@@ -1,7 +1,8 @@
 @font-face {
   font-family: "iconfont";
-  src: url("iconfont.woff2") format("woff2"),
-    url("iconfont.woff") format("woff"), url("iconfont.ttf") format("truetype");
+  src: url("iconfont.woff2?t=1745810116717") format("woff2"),
+    url("iconfont.woff?t=1745810116717") format("woff"),
+    url("iconfont.ttf?t=1745810116717") format("truetype");
 }
 
 .iconfont {
@@ -12,6 +13,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-arrow-close:before {
+  content: "\e647";
+}
+
 .icon-user:before {
   content: "\e644";
 }
@@ -20,7 +25,7 @@
   content: "\e645";
 }
 
-.icon-client:before {
+.icon-customer:before {
   content: "\e646";
 }
 

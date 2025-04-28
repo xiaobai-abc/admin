@@ -24,7 +24,7 @@ const route = useRoute();
 </template>
 
 <style scoped lang="less">
-@import url("https://at.alicdn.com/t/c/font_4902806_3vnkimnsabq.css?spm=a313x.manage_type_myprojects.i1.11.7ff53a81rQXoWO&file=font_4902806_3vnkimnsabq.css");
+// @import url("https://at.alicdn.com/t/c/font_4902806_3vnkimnsabq.css?spm=a313x.manage_type_myprojects.i1.11.7ff53a81rQXoWO&file=font_4902806_3vnkimnsabq.css");
 #app {
   min-width: 1200px;
 }

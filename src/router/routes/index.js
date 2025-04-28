@@ -48,6 +48,27 @@ export const DefaultRoute = {
   ]
 };
 
+// 管理权限路由
+export const AuthRoute = {
+  path: "/auth",
+  name: "Auth",
+  component: LAYOUT,
+  redirect: "/auth/index",
+  meta: {
+    title: "权限管理",
+    icon: "IconUser",
+    type : "alone", // 代表当前路由不需要展开
+  },
+  children: [
+    {
+      path: "index",
+      name: "AuthIndex",
+      meta: {},
+      component: () => import("@/pages/auth/index.vue")
+    }
+  ]
+}
+
 // 根路由
 export const RootRoute = {
   path: "/",
@@ -62,6 +83,7 @@ export const basicRoutes = [
   LoginRoute,
   RootRoute,
   DefaultRoute,
+  AuthRoute,
   TestPage,
   // ERROR_LOG_ROUTE,
   REDIRECT_MAIN,

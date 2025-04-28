@@ -23,7 +23,7 @@ function bootstrap() {
   // 设置路由 路由守卫
   setupRouterGuard(router);
 
-//   setUpPackages(app);
+  //   setUpPackages(app);
 
   setupPlugin(app); //安装插件
 

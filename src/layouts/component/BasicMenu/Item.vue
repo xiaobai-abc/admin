@@ -2,20 +2,20 @@
   <template v-if="!hasChildren(item)">
     <a-menu-item :key="item.path" @click="selectMenu(item)">
       <template #icon>
-        <i :class="`iconfont icon-${item.icon}`" style="font-size: 18px"></i>
+        <!-- <i :class="`iconfont icon-${item.icon}`" style="font-size: 18px"></i> -->
+        <Icon :name="item.icon"></Icon>
       </template>
       <span class="menu-title">{{ item.label }}</span>
-      <!-- {{ item.label }} -->
     </a-menu-item>
   </template>
   <template v-else>
     <a-sub-menu :key="item.path">
       <template #icon>
-        <i :class="`iconfont icon-${item.icon}`" style="font-size: 18px"></i>
+        <Icon :name="item.icon"></Icon>
+        <!-- <i :class="`iconfont icon-${item.icon}`" style="font-size: 18px"></i> -->
       </template>
       <template #title>
         <span class="menu-title">{{ item.label }}</span>
-        <!-- {{ item.label }} -->
       </template>
       <MenuItem
         @selectMenu="selectMenu"
@@ -30,6 +30,7 @@
 <script setup>
 import { ref, reactive, onMounted } from "vue";
 import { hasChildren } from "./modules/help";
+import Icon from "@/components/Icon.vue";
 import MenuItem from "./Item.vue";
 const props = defineProps({
   item: {

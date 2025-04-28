@@ -1,7 +1,12 @@
 import { defineStore } from "pinia";
 import { deepClone } from "@/utils/lib.js";
 import { isRouteIncluded } from "@/router/util/routeMatch.js";
-import { asyncRoutes, menuOrderConfig, DefaultRoute } from "@/router/routes";
+import {
+  asyncRoutes,
+  menuOrderConfig,
+  DefaultRoute,
+  AuthRoute
+} from "@/router/routes";
 import { useUserStore } from "./user";
 
 // 存储 路由 权限 菜单列表
@@ -37,7 +42,7 @@ export const usePermissionStore = defineStore("app-permission", {
         return;
       }
       const result = [];
-      [DefaultRoute, ...routes].forEach((route) => {
+      [DefaultRoute, ...routes, AuthRoute].forEach((route) => {
         // const root = route.path.slice(0);
 
         const { meta: routeMeta = {}, children: routeChildren } = route;
@@ -49,6 +54,7 @@ export const usePermissionStore = defineStore("app-permission", {
           icon: routeMeta.icon
         };
         const children = [];
+        // 添加单独菜单 没有展开
         if (routeMeta.type === "alone") {
           const firstChildren = routeChildren[0] || {};
           block.path = `${route.path}/${firstChildren.path}`;
