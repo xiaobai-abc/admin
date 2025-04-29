@@ -11,8 +11,8 @@ const land = {
   },
   children: [
     {
-      path: "list",
-      name: "land-list",
+      path: "/land/list",
+      name: "LandList",
       component: () => import("@/pages/land/list/list.vue"),
       meta: {
         title: "地块列表"
@@ -20,8 +20,8 @@ const land = {
       children: []
     },
     {
-      path: "threshold",
-      name: "land-threshold",
+      path: "/land/threshold",
+      name: "LandThreshold",
       component: () => import("@/pages/land/threshold/list.vue"),
       meta: {
         title: "阈值列表"

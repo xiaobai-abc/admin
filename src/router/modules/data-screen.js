@@ -3,7 +3,7 @@ import { metaBreadcrumb } from "../util/routerMeta";
 
 const dataScreen = {
   path: "/data-screen",
-  name: "data-screen",
+  name: "DataScreen",
   component: LAYOUT,
   meta: {
     title: "数据大屏",
@@ -11,8 +11,8 @@ const dataScreen = {
   },
   children: [
     {
-      path: "index",
-      name: "data-screen-index",
+      path: "/data-screen",
+      name: "DataScreenIndex",
       component: () => import("@/pages/data-screen/index.vue"),
       meta: {
         title: "数据大屏"

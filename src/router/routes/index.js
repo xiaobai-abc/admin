@@ -35,12 +35,12 @@ export const DefaultRoute = {
   meta: {
     title: BASEHOME_TITLE,
     icon: "home",
-    type : "alone", // 代表当前路由不需要展开
+    type: "alone"
   },
-  redirect: "/home/index",
+  // redirect: "/home/index",
   children: [
     {
-      path: "index",
+      path: "/home",
       name: "HomeIndex",
       meta: {},
       component: () => import("@/pages/home/index.vue")
@@ -53,21 +53,20 @@ export const AuthRoute = {
   path: "/auth",
   name: "Auth",
   component: LAYOUT,
-  redirect: "/auth/index",
   meta: {
     title: "权限管理",
     icon: "IconUser",
-    type : "alone", // 代表当前路由不需要展开
+    type: "alone"
   },
   children: [
     {
-      path: "index",
+      path: "/auth",
       name: "AuthIndex",
       meta: {},
       component: () => import("@/pages/auth/index.vue")
     }
   ]
-}
+};
 
 // 根路由
 export const RootRoute = {

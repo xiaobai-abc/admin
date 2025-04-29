@@ -3,7 +3,7 @@ import { metaBreadcrumb } from "../util/routerMeta";
 
 const intelligent = {
   path: "/intelligent",
-  name: "intelligent",
+  name: "Intelligent",
   component: LAYOUT,
   meta: {
     title: "智能化管理",
@@ -11,12 +11,11 @@ const intelligent = {
   },
   children: [
     {
-      path: "analyze",
-      name: "intelligent-analyze",
+      path: "/intelligent/analyze",
+      name: "IntelligentAnalyze",
       component: () => import("@/pages/intelligent/analyze/index.vue"),
       meta: {
-        title: "环境分析",
-        breadcrumb: metaBreadcrumb("环境分析")
+        title: "环境分析"
       },
       children: []
     }

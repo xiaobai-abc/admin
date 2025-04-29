@@ -3,7 +3,7 @@ import { metaBreadcrumb } from "../util/routerMeta";
 
 const lifeCycle = {
   path: "/life-cycle",
-  name: "life-cycle",
+  name: "LifeCycle",
   component: LAYOUT,
   meta: {
     title: "全生命周期管理",
@@ -11,8 +11,8 @@ const lifeCycle = {
   },
   children: [
     {
-      path: "index",
-      name: "life-cycle-index",
+      path: "/life-cycle",
+      name: "LifeCycleIndex",
       component: () => import("@/pages/life-cycle/data-dashboard/index.vue"),
       meta: {
         title: "数据看板"

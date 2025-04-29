@@ -11,8 +11,8 @@ const userManagement = {
   },
   children: [
     {
-      path: "user-list",
-      name: "user-management-user-list",
+      path: "/user-management/user-list",
+      name: "UserManagementUserList",
       component: () => import("@/pages/user-management/user-list/index.vue"),
       meta: {
         title: "用户列表"
@@ -20,8 +20,8 @@ const userManagement = {
       children: []
     },
     {
-      path: "role-list",
-      name: "user-management-role-list",
+      path: "/user-management/role-list",
+      name: "UserManagementRoleList",
       component: () => import("@/pages/user-management/role-list/index.vue"),
       meta: {
         title: "角色列表"

@@ -3,7 +3,7 @@ import { metaBreadcrumb } from "../util/routerMeta";
 
 const information = {
   path: "/information",
-  name: "information",
+  name: "Information",
   component: LAYOUT,
   meta: {
     title: "信息化管理",
@@ -11,8 +11,8 @@ const information = {
   },
   children: [
     {
-      path: "list",
-      name: "information-list",
+      path: "/information/list",
+      name: "InformationList",
       component: () => import("@/pages/information/list.vue"),
       meta: {
         title: "设备列表"
@@ -24,6 +24,7 @@ const information = {
           component: () => import("@/pages/information/view.vue"),
           props: true,
           meta: {
+            ignoreMenu: true,
             breadcrumb: metaBreadcrumb("设备列表")
           }
         }

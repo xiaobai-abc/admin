@@ -48,8 +48,9 @@ const currentRoute = computed(() => {
   return nowCurrent;
 });
 
-function selectMenu(item) {
+function selectMenu(item, a) {
   // console.log("select menu", item.path);
+  // router.push({ path: item.fullPath });
   router.push({ path: item.path });
 }
 </script>

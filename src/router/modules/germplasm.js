@@ -3,7 +3,7 @@ import { metaBreadcrumb } from "../util/routerMeta";
 
 const germplasm = {
   path: "/germplasm",
-  name: "germplasm",
+  name: "Germplasm",
   component: LAYOUT,
   meta: {
     title: "种质库",
@@ -11,8 +11,8 @@ const germplasm = {
   },
   children: [
     {
-      path: "variety",
-      name: "germplasm-variety",
+      path: "/germplasm/variety",
+      name: "GermplasmVariety",
       component: () => import("@/pages/germplasm/variety/list.vue"),
       meta: {
         title: "品种库"
@@ -24,14 +24,15 @@ const germplasm = {
           component: () => import("@/pages/germplasm/variety/view.vue"),
           props: true,
           meta: {
+            ignoreMenu : true,
             breadcrumb: metaBreadcrumb("品种")
           }
         }
       ]
     },
     {
-      path: "breeding",
-      name: "germplasm-breeding",
+      path: "/germplasm/breeding",
+      name: "GermplasmBreeding",
       component: () => import("@/pages/germplasm/breeding/list.vue"),
       meta: {
         title: "育种库"
@@ -39,8 +40,8 @@ const germplasm = {
       children: []
     },
     {
-      path: "knowledge",
-      name: "germplasm-knowledge",
+      path: "/germplasm/knowledge",
+      name: "GermplasmKnowledge",
       component: () => import("@/pages/germplasm/knowledge/list.vue"),
       meta: {
         title: "知识库"

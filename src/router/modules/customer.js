@@ -3,7 +3,7 @@ import { metaBreadcrumb } from "../util/routerMeta";
 
 const customer = {
   path: "/customer",
-  name: "customer",
+  name: "Customer",
   component: LAYOUT,
   meta: {
     title: "客户管理",
@@ -11,8 +11,8 @@ const customer = {
   },
   children: [
     {
-      path: "list",
-      name: "customer-list",
+      path: "/customer/list",
+      name: "CustomerList",
       component: () => import("@/pages/customer/list/index.vue"),
       meta: {
         title: "客户列表"
@@ -20,13 +20,22 @@ const customer = {
       children: []
     },
     {
-      path: "project",
-      name: "user-management-project",
+      path: "/customer/project",
+      name: "UserManagementProject",
       component: () => import("@/pages/customer/project/index.vue"),
       meta: {
         title: "项目管理"
       },
-      children: []
+      children: [
+        {
+          path: "/customer/project/list",
+          name: "UserManagementProjectList",
+          component: () => import("@/pages/customer/project/list/index.vue"),
+          meta: {
+            title: "项目列表"
+          }
+        }
+      ]
     }
   ]
 };
