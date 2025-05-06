@@ -1,5 +1,5 @@
 // 主页面配置
-export const BASEHOE = "/home/index";
+export const BASEHOE = "/home";
 
 export const BASEHOME_NAME = "Home";
 export const BASEHOME_TITLE = "主页";

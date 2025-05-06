@@ -1,51 +1,54 @@
 <template>
   <div class="page-view page-auth">
-    <a-tree :data="treeData" :fieldNames="fieldNames" />
+    <a-tree :data="menu" :fieldNames="fieldNames"> </a-tree>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive, h, computed, toRaw } from "vue";
 import { usePermissionStore } from "@/stores/modules/permission.js";
+import Icon from "@/components/Icon.vue";
 const permissionStore = usePermissionStore();
 const fieldNames = {};
-const treeData = [
-  { 
-    title: "Trunk 0-0",
-    key: "0-0",
-    children: [
-      {
-        title: "Branch 0-0-0",
-        key: "0-0-0",
-        disabled: true,
-        children: [
-          {
-            title: "Leaf",
-            key: "0-0-0-0"
-          },
-          {
-            title: "Leaf",
-            key: "0-0-0-1"
-          }
-        ]
-      },
-      {
-        title: "Branch 0-0-1",
-        key: "0-0-1",
-        children: [
-          {
-            title: "Leaf",
-            key: "0-0-1-0"
-          }
-        ]
-      }
-    ]
-  }
-];
+
 const menu = computed(() => {
   const list = toRaw(permissionStore.frontMenuList);
   console.log(list);
-  return [];
+  const deep = function (arr, callback, parent = {}) {
+    const result = [];
+    arr.forEach((element) => {
+      const newParent = callback({ ...element }, parent) || element;
+      result.push(newParent);
+      if (Array.isArray(element.children) && element.children.length) {
+        newParent.children = deep(element.children, callback, newParent);
+      }
+    });
+    return result;
+  };
+  console.log(
+    deep(list, (e) => {
+      return Object.assign(
+        {},
+        {
+          title: e.label,
+          key: e.path,
+          children: e.children,
+          icon: e.icon
+        }
+      );
+    })
+  );
+  return deep(list, (e) => {
+    return Object.assign(
+      {},
+      {
+        title: e.label,
+        key: e.path,
+        children: e.children,
+        icon: () => h(Icon, { name: e.icon })
+      }
+    );
+  });
 });
 </script>
 
