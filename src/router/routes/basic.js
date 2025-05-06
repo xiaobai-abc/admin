@@ -13,7 +13,7 @@ export const PAGE_NOT_FOUND_ROUTE = {
   },
   children: [
     {
-      path: "/:path(.*)*",
+      path: "",
       name: NOTFOUND_NAME,
       component: NotFoundPage,
       meta: {

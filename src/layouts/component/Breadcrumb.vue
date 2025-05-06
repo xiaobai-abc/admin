@@ -15,10 +15,13 @@
 <script setup>
 import { computed, toRaw, unref } from "vue";
 import { useRoute } from "vue-router";
+import { NOTFOUND_NAME } from "../../router/constant";
 
 const route = useRoute();
 
 const matched = computed(() => {
+  const name = route.name;
+  if (name === NOTFOUND_NAME) return [{ name: "not-found" }];
   return route.matched
     .map((e) => {
       const meta = e.meta || {};
