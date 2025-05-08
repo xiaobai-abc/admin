@@ -7,15 +7,13 @@
       :placeholder="hintLabel"
       :model-value="modelValue"
       v-bind="$attrs"
-      @change="(e) => onInputChange(e, $attrs.field)"
+      @change="onInputChange"
       @update:modelValue="onUpdateModelValue"
     >
     </ArcoInput>
 
     <template #label>
-      <template v-if="$slots.label">
-        <component :is="$slots.label"> </component>
-      </template>
+      <component v-if="$slots.label" :is="$slots.label"> </component>
       <template v-else>{{ label }}</template>
     </template>
   </FormItem>
@@ -45,8 +43,8 @@ const hintLabel = (() => {
 })();
 const rules = requiredRules(hintLabel);
 
-function onInputChange(e, field) {
-  validateFields(field);
+function onInputChange(e) {
+  validateFields(props.field);
 }
 
 function onUpdateModelValue(ev) {

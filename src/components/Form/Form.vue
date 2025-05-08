@@ -1,5 +1,5 @@
 <template>
-  <ArcoForm layout="vertical" ref="formRef">
+  <ArcoForm layout="vertical" ref="formRef"  >
     <slot></slot>
   </ArcoForm>
 </template>
@@ -26,10 +26,11 @@ function validateFields(fields) {
 function handValidate() {
   if (!formRef.value) return;
   return formRef.value.validate((errors) => {
-    console.log("errors", errors);
     mergedErrors.value = errors;
   });
 }
+
+ 
 
 defineExpose({
   validate: handValidate

@@ -1,24 +1,38 @@
 <template>
   <div class="form-label">
-    <label class="r">
+    <label
+      :class="{
+        r: isRequired
+      }"
+    >
       <slot></slot>
     </label>
     <transition name="form-blink" appear>
-      <span class="error-info" v-if="error" role="alert">{{ error }}</span>
+      <span class="error-info" v-if="error" role="alert">
+        {{ error }}
+      </span>
     </transition>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, useSlots } from "vue";
+import { ref, computed } from "vue";
 import { useFormItem } from "@arco-design/web-vue";
 
 const props = defineProps({
-  error: String
+  error: String,
+  rules: [Array, Object]
 });
+
+const isRequired = computed(() => {
+  if (!props.rules) return false;
+  return Array.isArray(props.rules)
+    ? props.rules.some((rule) => rule.required)
+    : props.rules.required;
+});
+
 // const { eventHandlers } = useFormItem();
 // const slots = useSlots();
- 
 </script>
 
 <style lang="less" scoped>

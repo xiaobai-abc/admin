@@ -1,7 +1,7 @@
 <template>
   <ArcoFormItem no-style>
     <div class="ms-form-item">
-      <FormLabel :error="errorsStr">
+      <FormLabel :error="errorsStr" :rules="$attrs.rules">
         <slot name="label"></slot>
       </FormLabel>
       <slot></slot>

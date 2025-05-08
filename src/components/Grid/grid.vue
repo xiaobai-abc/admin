@@ -47,6 +47,7 @@ const contentStyle = computed(() => {
     font-size: var(--font-size-1);
     font-weight: 500;
     color: var(--color-3);
+    padding-bottom: 24px;
   }
   .content {
     display: grid;
