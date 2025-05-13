@@ -4,95 +4,82 @@ import { usePermissionStore } from "@/stores/modules/permission.js";
 import { NOTFOUND_NAME } from "@/router/constant.js";
 import { PAGE_NOT_FOUND_ROUTE } from "@/router/routes/basic.js";
 
-const whiteRoute = ["/login", "/test", "/test/1", "/test/other"];
+// 白名单路由 - 不需要登录即可访问
+const whiteRoutes = ["/login", "/test", "/test/1", "/test/other"];
 
-// 设置路由
+/**
+ * 创建权限守卫
+ * @param {Object} router - Vue Router 实例
+ */
+// TODO 重写
 export async function createPermissionGuard(router) {
   const permissionStore = usePermissionStore();
 
   router.beforeEach(async (to, from, next) => {
-    // debugger;
     const userStore = useUserStore();
     const token = userStore.getToken();
-
-    console.log(typeof token, to.path, userStore.lastUpdateTime);
-
-    if (whiteRoute.includes(to.path)) {
+    
+    // 处理白名单路由
+    if (whiteRoutes.includes(to.path)) {
+      // 已登录用户访问登录页，重定向到首页
       if (to.path === "/login" && token) {
         try {
           await userStore.getUserInfoAction();
-          next({ path: BASEHOE, replace: true });
-        } catch (error) {}
-        return;
+          return next({ path: BASEHOE, replace: true });
+        } catch (error) {
+          console.error("获取用户信息失败", error);
+          // 获取用户信息失败时继续访问登录页
+        }
       }
-
-      // else {
+      
+      // 更新最后活动时间并允许访问白名单页面
       userStore.lastUpdateTime = new Date().getTime();
-      next();
-      return;
-      // }
-
-      // if (!token && to.path !== "/login") {
-      //   next({ path: "/login", replace: true });
-      //   return;
-      //   //  这里如果需要 在登录页面跳转到 指定页
-      // }
+      return next();
     }
-    // debugger;
+    
+    // 处理未登录状态
     if (!token) {
+      // 允许访问被标记为忽略权限检查的页面
       if (to.meta.ignore) {
-        next();
-        return;
+        return next();
       }
-      next({ path: "/login", replace: true, query: { ...to.query } });
-      return;
+      // 重定向到登录页并保留查询参数
+      return next({ path: "/login", replace: true, query: { ...to.query } });
     }
-
-    // Jump to the 404 page after processing the login
-    if (
-      from.path === "/login" &&
-      to.name === NOTFOUND_NAME &&
-      to.fullPath !== BASEHOE
-    ) {
-      console.log("base");
-      next(BASEHOE);
-      return;
+    
+    // 处理从登录页跳转到404页面的情况
+    if (from.path === "/login" && to.name === NOTFOUND_NAME && to.fullPath !== BASEHOE) {
+      return next(BASEHOE);
     }
-
-    // get userinfo while last fetch time is empty
+    
+    // 获取用户信息（如果尚未获取）
     if (userStore.getLastUpdateTime === 0) {
       try {
         await userStore.getUserInfoAction();
       } catch (error) {
-        console.log("awite error >>>> ", error);
-        // // userStore.clearToken();
+        console.error("获取用户信息失败", error);
         userStore.setUserInfo(null);
-        next({ path: "/login", replace: true });
-        return;
+        return next({ path: "/login", replace: true });
       }
     }
-
+    
+    // 如果已经添加了动态路由，直接通过
     if (permissionStore.getDynamicAddedRoute) {
-      next();
-      return;
+      return next();
     }
-
+    
+    // 构建并添加动态路由
     const routes = permissionStore.buildRoutesAction();
-
-    routes.forEach((route) => {
-      router.addRoute(route);
-    });
-
+    routes.forEach(route => router.addRoute(route));
     router.addRoute(PAGE_NOT_FOUND_ROUTE);
-
     permissionStore.setDynamicAddedRoute(true);
-
+    
+    // 处理重定向
     if (to.name === NOTFOUND_NAME) {
-      // 动态添加路由后，此处应当重定向到fullPath，否则会加载404页面内容
-      console.log("重定向", to.fullPath);
-      next({ path: to.fullPath, replace: true, query: to.query });
+      // 动态添加路由后重定向到完整路径
+      return next({ path: to.fullPath, replace: true, query: to.query });
     } else {
-      next({
+      return next({
         path: to.fullPath,
         replace: true,
         meta: to.meta,
