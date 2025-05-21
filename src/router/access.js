@@ -6,7 +6,6 @@ function generateAccess({ router, roles, routes }) {
   // 获取已经有的路由名
   const names = root.children.map((item) => item.name) ?? [];
 
-
   // 生成路由
   const accessibleRoutes = generateRoutes({
     roles,
@@ -16,7 +15,7 @@ function generateAccess({ router, roles, routes }) {
   // 追加路由
   accessibleRoutes.forEach((route) => {
     // 防止重复添加
-    if(names.includes(route.name)) {
+    if (names.includes(route.name)) {
       return;
     }
     root.children.push(route);
@@ -55,7 +54,7 @@ function generateRoutes({ roles, routes }) {
 }
 
 // 根据路由生成菜单列表
-function generateMenus(routes,finalRoutesMap) {
+function generateMenus(routes, finalRoutesMap) {
   const menus = mapTree(routes, (route) => {
     const { meta = {}, children } = route;
     return {
@@ -64,12 +63,22 @@ function generateMenus(routes,finalRoutesMap) {
       name: route.name,
       icon: meta.icon,
       order: meta.order,
+      show: !meta.hideInMenu,
       children: children
     };
   });
   // 对菜单进行排序，避免order=0时被替换成999的问题
-
-  return menus.sort((a, b) => (a?.order ?? 999) - (b?.order ?? 999));
+  const result = menus.sort((a, b) => (a?.order ?? 999) - (b?.order ?? 999));
+  // 过滤掉没有子菜单的菜单
+  // 这里追加 :action 的路由 去除
+  // 依旧还是 这个项目没有那么复杂 我不会去单独的设置每一个路由
+  // 这里没有考虑如果只有一个子路由 是否需要隐藏 或者 只展示一个父级路由 
+  return filterTree(result, (item) => {
+    if (item.path.includes(":action")) {
+      return false;
+    }
+    return item.show;
+  });
 }
 
 export { generateAccess };

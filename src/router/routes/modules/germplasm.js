@@ -1,9 +1,8 @@
- 
 import { metaBreadcrumb } from "../../utils/router-meta.js";
 
 const germplasm = {
   path: "/germplasm",
-  name: "Germplasm", 
+  name: "Germplasm",
   meta: {
     title: "种质库",
     icon: "germplasm"
@@ -23,7 +22,8 @@ const germplasm = {
           component: () => import("@/pages/germplasm/variety/view.vue"),
           props: true,
           meta: {
-            ignoreMenu : true,
+            ignoreMenu: true,
+            hideInMenu: true,
             breadcrumb: metaBreadcrumb("品种")
           }
         }
