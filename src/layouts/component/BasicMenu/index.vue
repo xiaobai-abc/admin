@@ -1,5 +1,6 @@
 <!-- 左侧菜单 -->
 <template>
+  {{ currentRoute }}
   <a-menu
     class="menu"
     :selected-keys="[currentRoute]"
@@ -26,20 +27,23 @@ const accessStore = useAccessStore();
 
 // 生成菜单列表
 const menuKeyList = computed(() => {
+  // const finalRoutesMap = Object.fromEntries(
+  //   router.getRoutes().map(({ name, path }) => [name, path])
+  // );
   // const frontList = toRaw(permissionStore.frontMenuList);
-  const frontList = toRaw(accessStore.accessMenus);
+  // const frontList = toRaw(accessStore.accessMenus);
   const result = [];
+  // frontList.forEach((menu) => {
+  //   const children = menu.children || [];
+  //   if (children.length) {
+  //     children.forEach((e) => result.push(e.path));
+  //   } else {
+  //     result.push(menu.path);
+  //   }
+  // });
+  // console.log(result);
 
-  frontList.forEach((menu) => {
-    const children = menu.children || [];
-    if (children.length) {
-      children.forEach((e) => result.push(e.path));
-    } else {
-      result.push(menu.path);
-    }
-  });
-
-  return result;
+  return router.getRoutes().map((e) => e.path);
 });
 
 const currentRoute = computed(() => {

@@ -18,13 +18,12 @@ function generateAccess({ router, roles, routes }) {
   router.removeRoute(root.name);
   router.addRoute(root);
 
+  // 追加完路由 使用router自己生成路由路径
   const finalRoutesMap = Object.fromEntries(
     router.getRoutes().map(({ name, path }) => [name, path])
   );
-  console.log("accessibleRoutes", accessibleRoutes);
-  console.log("finalRoutesMap", finalRoutesMap);
 
-  const accessibleMenus = generateMenus(accessibleRoutes);
+  const accessibleMenus = generateMenus(accessibleRoutes, finalRoutesMap);
 
   return { accessibleRoutes, accessibleMenus };
 }
@@ -48,12 +47,12 @@ function generateRoutes({ roles, routes }) {
 }
 
 // 根据路由生成菜单列表
-function generateMenus(routes) {
+function generateMenus(routes,finalRoutesMap) {
   const menus = mapTree(routes, (route) => {
     const { meta = {}, children } = route;
     return {
       label: meta.title,
-      path: route.path,
+      path: finalRoutesMap[route.name],
       name: route.name,
       icon: meta.icon,
       order: meta.order,
