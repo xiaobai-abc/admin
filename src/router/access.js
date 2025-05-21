@@ -37,6 +37,7 @@ function generateRoutes({ roles, routes }) {
   //   // console.log(route.path);
   //   // return roles.includes(route.path);
   // });
+  // TODO 这里暂时只做简单的权限判断
   // 暂时只需要权限等级路由
   const filterRoutes = routes.filter((route) => {
     // return roles.some((role) => roles.includes(role));

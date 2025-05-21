@@ -22,7 +22,15 @@ const route = useRoute();
 const matched = computed(() => {
   const name = route.name;
   if (name === NOTFOUND_NAME) return [{ name: "not-found" }];
-  return route.matched
+
+  // TODO 别人做的都是在meta 给每个路由加入是否需要显示面包屑
+  // 但是咱们的项目感觉不用为了那点功能加这个 所有只去除根路由 root
+
+  const filterRoot = route.matched.filter((e) => {
+    return e.name != "Root";
+  });
+
+  return filterRoot
     .map((e) => {
       const meta = e.meta || {};
       if (meta.title) {
