@@ -1,10 +1,9 @@
-import { LAYOUT } from "../constant";
-import { metaBreadcrumb } from "../util/routerMeta";
+ 
+import { metaBreadcrumb } from "../../utils/router-meta.js";
 
-const customer = {
+const customer = [{
   path: "/customer",
-  name: "Customer",
-  component: LAYOUT,
+  name: "Customer", 
   meta: {
     title: "客户管理",
     icon: "customer"
@@ -38,6 +37,6 @@ const customer = {
       ]
     }
   ]
-};
+}];
 
 export default customer;

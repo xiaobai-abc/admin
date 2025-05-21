@@ -1,10 +1,9 @@
-import { LAYOUT } from "../constant";
-import { metaBreadcrumb } from "../util/routerMeta";
+ 
+import { metaBreadcrumb } from "../../utils/router-meta.js";
 
 const germplasm = {
   path: "/germplasm",
-  name: "Germplasm",
-  component: LAYOUT,
+  name: "Germplasm", 
   meta: {
     title: "种质库",
     icon: "germplasm"

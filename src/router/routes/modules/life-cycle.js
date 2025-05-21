@@ -1,10 +1,9 @@
-import { LAYOUT } from "../constant";
-import { metaBreadcrumb } from "../util/routerMeta";
+ 
+import { metaBreadcrumb } from "../../utils/router-meta.js";
 
 const lifeCycle = {
   path: "/life-cycle",
-  name: "LifeCycle",
-  component: LAYOUT,
+  name: "LifeCycle", 
   meta: {
     title: "全生命周期管理",
     icon: "life-cycle"

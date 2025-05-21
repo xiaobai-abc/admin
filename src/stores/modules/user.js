@@ -3,6 +3,7 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useAccessStore } from "./access";
 import { getAuthCache, setAuthCache } from "@/utils/storage";
+import { AllPermissions } from "@/auth/permissions";
 
 export const useUserStore = defineStore("app-user", () => {
   const accessStore = useAccessStore();
@@ -49,7 +50,7 @@ export const useUserStore = defineStore("app-user", () => {
           code: 200,
           data: {
             username: "登录人",
-            roleCode: ["/dashboard", "/home"]
+            roleCode: AllPermissions
           },
           message: "获取用户信息成功"
         });

@@ -1,10 +1,9 @@
-import { LAYOUT } from "../constant";
-import { metaBreadcrumb } from "../util/routerMeta";
+ 
+import { metaBreadcrumb } from "../../utils/router-meta.js";
 
 const intelligent = {
   path: "/intelligent",
-  name: "Intelligent",
-  component: LAYOUT,
+  name: "Intelligent", 
   meta: {
     title: "智能化管理",
     icon: "intelligent"

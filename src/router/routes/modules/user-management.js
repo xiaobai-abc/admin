@@ -1,10 +1,8 @@
-import { LAYOUT } from "../constant";
-import { metaBreadcrumb } from "../util/routerMeta";
+import { metaBreadcrumb } from "../../utils/router-meta.js";
 
 const userManagement = {
   path: "/user-management",
   name: "user-management",
-  component: LAYOUT,
   meta: {
     title: "用户管理",
     icon: "user"

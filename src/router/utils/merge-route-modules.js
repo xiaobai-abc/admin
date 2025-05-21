@@ -6,7 +6,9 @@
 export function mergeRouteModules(routeModules) {
   const mergedRoutes = [];
   for (const routeModule of Object.values(routeModules)) {
-    const moduleRoutes = routeModule?.default ?? [];
+    const moduleRoutes = Array.isArray(routeModule.default)
+      ? routeModule.default ?? []
+      : [routeModule.default];
     mergedRoutes.push(...moduleRoutes);
   }
 

@@ -1,4 +1,4 @@
-// import { metaBreadcrumb } from "../../util/routerMeta";
+// import { metaBreadcrumb } from "../../../utils/router-meta.js";
 
 const dashboard = [
   {
@@ -6,7 +6,8 @@ const dashboard = [
     name: "Dashboard",
     meta: {
       title: "数据看板",
-      icon: "dashboard"
+      icon: "dashboard",
+      order: 2
     },
     children: [
       {

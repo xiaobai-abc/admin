@@ -1,10 +1,8 @@
-import { LAYOUT } from "../constant";
-import { metaBreadcrumb } from "../util/routerMeta";
+import { metaBreadcrumb } from "../../utils/router-meta.js";
 
-const dataScreen = {
+const dataScreen = [{
   path: "/data-screen",
   name: "DataScreen",
-  component: LAYOUT,
   meta: {
     title: "数据大屏",
     icon: "screen"
@@ -20,6 +18,6 @@ const dataScreen = {
       children: []
     }
   ]
-};
+}];
 
 export default dataScreen;

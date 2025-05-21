@@ -1,10 +1,9 @@
-import { LAYOUT } from "../constant";
-import { metaBreadcrumb } from "../util/routerMeta";
+ 
+import { metaBreadcrumb } from "../../utils/router-meta.js";
 
 const land = {
   path: "/land",
-  name: "land",
-  component: LAYOUT,
+  name: "land", 
   meta: {
     title: "地块管理",
     icon: "land"

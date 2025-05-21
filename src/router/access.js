@@ -56,11 +56,13 @@ function generateMenus(routes) {
       path: route.path,
       name: route.name,
       icon: meta.icon,
+      order: meta.order,
       children: children
     };
   });
+  // 对菜单进行排序，避免order=0时被替换成999的问题
 
-  return menus;
+  return menus.sort((a, b) => (a?.order ?? 999) - (b?.order ?? 999));
 }
 
 export { generateAccess };

@@ -4,7 +4,7 @@ import { mergeRouteModules } from "../utils/merge-route-modules";
 import { traverseTreeValues } from "../utils/tree";
 import { DEFAULT_HOME_PATH } from "@/config.js";
 
-const dynamicRouteFiles = import.meta.glob("./modules/dashboard.js", {
+const dynamicRouteFiles = import.meta.glob("./modules/**/*.js", {
   eager: true
 });
 /** 动态路由 */
@@ -17,7 +17,8 @@ const staticRoutes = [
     component: () => import("@/pages/home/index.vue"),
     meta: {
       title: "首页",
-      icon: "home"
+      icon: "home",
+      order : 1
     }
   }
 ];
