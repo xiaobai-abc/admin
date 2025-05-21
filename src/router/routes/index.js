@@ -21,7 +21,7 @@ const staticRoutes = [
     }
   }
 ];
-//  外部路由 不需要layout
+//  外部路由 不需要layout 暂时不知道有什么用
 const externalRoutes = [];
 
 /** 路由列表，由基本路由、外部路由和404兜底路由组成

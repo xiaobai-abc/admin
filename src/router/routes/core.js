@@ -1,15 +1,33 @@
 import { DEFAULT_HOME_PATH } from "@/config";
+import { TestPage } from "./other";
 
 const BasicLayout = () => import("@/layouts/default.vue");
 
 //  404页面
+// const fallbackNotFoundRoute = {
+//   path: "/:pathMatch(.*)*",
+//   name: "NotFound",
+//   component: () => import("@/pages/exception/not-found.vue"),
+//   meta: {
+//     title: "404"
+//   }
+// };
+// 我还是习惯在layout 中
 const fallbackNotFoundRoute = {
+  component: BasicLayout,
   path: "/:pathMatch(.*)*",
   name: "NotFound",
-  component: () => import("@/pages/exception/not-found.vue"),
-  meta: {
-    title: "404"
-  }
+  // redirect: "/404"
+  children: [
+    {
+      path: "/:pathMatch(.*)*",
+      name: "NotFoundPage",
+      component: () => import("@/pages/exception/not-found.vue"),
+      meta: {
+        title: "404"
+      }
+    }
+  ]
 };
 
 // 基本路由 必须存在
@@ -36,7 +54,8 @@ const coreRoutes = [
     meta: {
       title: "登录"
     }
-  }
+  },
+  TestPage
 ];
 
 export { coreRoutes, fallbackNotFoundRoute };
