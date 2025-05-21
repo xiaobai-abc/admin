@@ -1,5 +1,4 @@
 import { defineStore } from "pinia";
-import { NOTFOUND_NAME, TEST_NAME, DASHBOARD_NAME } from "@/router/constant.js";
 import { BASEHOME_NAME, BASEHOE, BASEHOME_TITLE } from "@/config.js";
 
 const formatTag = (route) => {
@@ -15,14 +14,11 @@ const formatTag = (route) => {
   };
 };
 
-const BAN_LIST = [DASHBOARD_NAME, NOTFOUND_NAME, TEST_NAME];
-
 const DEFAULT_ROUTE = {
   title: BASEHOME_TITLE,
   name: BASEHOME_NAME,
   fullPath: BASEHOE
 };
-
 export const useTabBarStore = defineStore("tab-bar", {
   state: () => ({
     tagList: [DEFAULT_ROUTE]
@@ -36,7 +32,7 @@ export const useTabBarStore = defineStore("tab-bar", {
   actions: {
     updateTabList(route = {}) {
       const { name, meta } = route;
-      if (BAN_LIST.includes(name)) return;
+      if (["NotFoundPage"].includes(name)) return;
       if (meta.ignore) return;
       if (!this.tagList.some((tag) => tag.fullPath === route.fullPath)) {
         this.tagList.push(formatTag(route));

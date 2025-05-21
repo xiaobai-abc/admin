@@ -1,6 +1,8 @@
+import nProgress from "nprogress";
 import { DEFAULT_HOME_PATH } from "../config";
 import { accessRoutes, coreRouteNames } from "./routes";
-
+import { useThemeStore } from "@/stores/modules/theme.js";
+import { useTabBarStore } from "@/stores/modules/tab-bar";
 import { useUserStore } from "@/stores/modules/user";
 import { useAccessStore } from "@/stores/modules/access";
 
@@ -12,6 +14,16 @@ import { generateAccess } from "./access";
 function setupCommonGuards(router) {
   router.beforeEach(async (to, from) => {
     // 页面加载进度条
+    const themeStore = useThemeStore();
+    const tabBarStore = useTabBarStore();
+    if (themeStore.nProgressShow) {
+      nProgress.start();
+    }
+    tabBarStore.updateTabList(to);
+    return true;
+  });
+  router.afterEach(async (to, from) => {
+    nProgress.done();
   });
 }
 
@@ -97,3 +109,32 @@ function createRouterGuard(router) {
 }
 
 export { createRouterGuard };
+
+// import { createPermissionGuard } from "./permissionGuard";
+// import nProgress from "nprogress";
+// import { useThemeStore } from "@/stores/modules/theme.js";
+// import { useTabBarStore } from "@/stores/modules/tab-bar";
+
+// export function setupRouterGuard(router) {
+//   // 动态添加路由
+//   createPermissionGuard(router);
+//   createPageGuard(router); //注册路由守卫
+// }
+
+// function createPageGuard(router) {
+//   // const loadedPageMap = new Map();
+
+//   router.beforeEach(async (to) => {
+//     const store = useThemeStore();
+//     const tabBarStore = useTabBarStore();
+//     if (store.nProgressShow) {
+//       nProgress.start();
+//     }
+//     tabBarStore.updateTabList(to);
+//     return true;
+//   });
+
+//   router.afterEach((to) => {
+//     nProgress.done();
+//   });
+// }

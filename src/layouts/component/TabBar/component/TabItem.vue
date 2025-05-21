@@ -58,8 +58,7 @@
 import { ref, reactive, computed, toRaw } from "vue";
 import { useTabBarStore } from "@/stores/modules/tab-bar";
 import { useRouter, useRoute } from "vue-router";
-import { REDIRECT_NAME, DASHBOARD_NAME } from "@/router/constant.js";
-
+import { DEFAULT_HOME_PATH } from "@/config";
 const router = useRouter();
 const route = useRoute();
 const tabBarStore = useTabBarStore();
@@ -136,15 +135,17 @@ function actionSelect(value) {
     tabBarStore.freshTabList(filterList);
     router.push({ name: itemData.name });
   } else if (value === Eaction.reload) {
-    router.push({
-      name: REDIRECT_NAME,
-      params: { ...route.params, path: route.fullPath },
-      query: { ...route.query },
-      meta: { ...route.meta }
-    });
+    // 进入重定向
+    console.log("reload 重定向");
+    // router.push({
+    //   name: REDIRECT_NAME,
+    //   params: { ...route.params, path: route.fullPath },
+    //   query: { ...route.query },
+    //   meta: { ...route.meta }
+    // });
   } else {
     tabBarStore.resetTabList();
-    router.push({ name: DASHBOARD_NAME });
+    router.push({ path: DEFAULT_HOME_PATH });
   }
 }
 
