@@ -2,7 +2,7 @@
   <a-popover position="br">
     <img @click="onClickHead" class="list" id="driver-head" :src="avatarUrl" />
     <template #content>
-      {{ store.getUserInformation.name }}
+      {{ store.userInfo.name }}
     </template>
   </a-popover>
 </template>
@@ -19,7 +19,7 @@ const store = useUserStore();
 const avatarError = new URL(`../../../assets/head.png`, import.meta.url).href;
 
 const avatarUrl = computed(() => {
-  const avatar = store.getUserInformation.avatar;
+  const avatar = store.userInfo.avatar;
   if (!avatar) return avatarError;
   const svgCode = multiavatar(avatar || "");
   return `data:image/svg+xml;base64,${btoa(svgCode)}`;
@@ -30,7 +30,7 @@ function onClickHead() {
   Modal.open({
     title: "用户信息",
     content: h(HeadInfo, {
-      info: { ...toRaw(store.getUserInformation) }
+      info: { ...toRaw(store.userInfo) }
     }),
     width: 600,
     footer: false

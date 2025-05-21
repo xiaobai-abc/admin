@@ -1,12 +1,12 @@
 import { defineStore } from "pinia";
 import { deepClone } from "@/utils/lib.js";
-import { isRouteIncluded } from "@/router/util/routeMatch.js";
-import {
-  asyncRoutes,
-  menuOrderConfig,
-  DefaultRoute,
-  AuthRoute
-} from "@/router/routes";
+import { isRouteIncluded } from "@/router/utils/route-match.js";
+// import {
+//   asyncRoutes,
+//   menuOrderConfig,
+//   DefaultRoute,
+//   AuthRoute
+// } from "@/router/routes";
 import { useUserStore } from "./user";
 
 // 存储 路由 权限 菜单列表

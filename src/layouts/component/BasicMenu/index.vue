@@ -5,7 +5,7 @@
     :selected-keys="[currentRoute]"
     :auto-open-selected="true"
   >
-    <template v-for="item in permissionStore.frontMenuList" :key="item.name">
+    <template v-for="item in accessStore.accessMenus" :key="item.name">
       <MenuItem @select-menu="selectMenu" :item="item"></MenuItem>
     </template>
   </a-menu>
@@ -15,16 +15,19 @@
 import { toRaw, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import MenuItem from "./Item.vue";
-import { usePermissionStore } from "@/stores/modules/permission.js";
-import { isRouteIncluded } from "@/router/util/routeMatch.js";
+// import { usePermissionStore } from "@/stores/modules/permission.js";
+import { isRouteIncluded } from "@/router/utils/route-match.js";
+import { useAccessStore } from "@/stores/modules/access";
 
 const route = useRoute();
 const router = useRouter();
-const permissionStore = usePermissionStore();
+// const permissionStore = usePermissionStore();
+const accessStore = useAccessStore();
 
 // 生成菜单列表
 const menuKeyList = computed(() => {
-  const frontList = toRaw(permissionStore.frontMenuList);
+  // const frontList = toRaw(permissionStore.frontMenuList);
+  const frontList = toRaw(accessStore.accessMenus);
   const result = [];
 
   frontList.forEach((menu) => {
@@ -51,6 +54,7 @@ const currentRoute = computed(() => {
 function selectMenu(item, a) {
   // console.log("select menu", item.path);
   // router.push({ path: item.fullPath });
+
   router.push({ path: item.path });
 }
 </script>

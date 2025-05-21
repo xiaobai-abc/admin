@@ -1,0 +1,80 @@
+import { filterTree, mapTree } from "./utils/tree";
+
+function generateAccess({ router, roles, routes }) {
+  const root = router.getRoutes().find((item) => item.path === "/");
+
+  // 生成路由
+  const accessibleRoutes = generateRoutes({
+    roles,
+    routes
+  });
+
+  // 追加路由
+  accessibleRoutes.forEach((route) => {
+    root.children.push(route);
+  });
+
+  // 重新注入路由
+  router.removeRoute(root.name);
+  router.addRoute(root);
+
+  const finalRoutesMap = Object.fromEntries(
+    router.getRoutes().map(({ name, path }) => [name, path])
+  );
+  console.log("accessibleRoutes", accessibleRoutes);
+  console.log("finalRoutesMap", finalRoutesMap);
+
+  const accessibleMenus = generateMenus(accessibleRoutes);
+
+  return { accessibleRoutes, accessibleMenus };
+}
+
+// 根据角色权限生成路由列表
+function generateRoutes({ roles, routes }) {
+  // // 这里要根据实际情况修改权限判断逻辑
+  // 这里是深度优先遍历路由树，找到所有有权限访问的路由
+  // const filterRoutes = filterTree(routes, (route) => {
+  //   // console.log(route.path);
+  //   // return roles.includes(route.path);
+  // });
+  // 暂时只需要权限等级路由
+  const filterRoutes = routes.filter((route) => {
+    // return roles.some((role) => roles.includes(role));
+    return roles.includes(route.path);
+  });
+
+  return filterRoutes;
+}
+
+// 根据路由生成菜单列表
+function generateMenus(routes) {
+  const menus = mapTree(routes, (route) => {
+    const { meta = {}, children } = route;
+    return {
+      label: meta.title,
+      path: route.path,
+      name: route.name,
+      icon: meta.icon,
+      children: children
+    };
+  });
+
+  return menus;
+}
+
+export { generateAccess };
+
+/**
+ * 判断路由是否有权限访问
+ * @param route
+ * @param {string[]} access
+ */
+function hasAuthority(route, access) {
+  //   const authority = route.meta?.authority;
+  //   if (!authority) {
+  //     return true;
+  //   }
+  const canAccess = access.some((value) => authority.includes(value));
+
+  return canAccess || (!canAccess && menuHasVisibleWithForbidden(route));
+}

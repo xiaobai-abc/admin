@@ -8,9 +8,9 @@ const route = useRoute();
 </script>
 
 <template>
-  <CustomLoading
+  <!-- <CustomLoading
     :loading="!userStore.lastUpdateTime && route.path !== '/login'"
-  ></CustomLoading>
+  ></CustomLoading> -->
   <ThemeConfig></ThemeConfig>
   <a-config-provider size="large">
     <RouterView />

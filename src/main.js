@@ -1,8 +1,7 @@
 import { createApp } from "vue";
 import App from "./App.vue";
 import { setupPlugin } from "./plugin";
-import { setupRouter, router } from "@/router";
-import { setupRouterGuard } from "@/router/guard";
+import { setupRouter } from "@/router";
 import { setupStore } from "@/stores";
 // import { setUpPackages } from "../packages";
 
@@ -17,11 +16,8 @@ function bootstrap() {
 
   setupStore(app); //注册pinia
 
-  // 配置路由
+  // 安装路由
   setupRouter(app);
-
-  // 设置路由 路由守卫
-  setupRouterGuard(router);
 
   //   setUpPackages(app);
 

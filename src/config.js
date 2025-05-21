@@ -4,6 +4,8 @@ export const BASEHOE = "/home";
 export const BASEHOME_NAME = "Home";
 export const BASEHOME_TITLE = "主页";
 
+export const DEFAULT_HOME_PATH = "/home"
+
 /**
  * @Description 添加新的路由描述
  * 在 router/modules 下新建一个文件

@@ -55,7 +55,9 @@ import HandlerToggle from "./components/handler-toggle.vue";
 import FormInput from "./components/form-input.vue";
 import InputSuffix from "./components/input-suffix.vue";
 import { formItemArres } from "./modules/form-item.js";
+import { useUserStore } from "@/stores/modules/user";
 
+const userStore = useUserStore();
 const keys = {
   username: "username",
   password: "password"
@@ -91,6 +93,9 @@ function handleSubmit({ values, errors }) {
 
   const params = toRaw(values);
   console.log(params);
+  userStore.login(params).then((res) => {
+    console.log(res);
+  })
 }
 
 const rules = {

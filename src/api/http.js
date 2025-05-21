@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useUserStoreWithOut } from "@/stores/modules/user.js";
+import { useAccessStore } from "@/stores/modules/access";
 import { Notification } from "@arco-design/web-vue";
 import { RequestEnums } from "./config";
 
@@ -23,8 +23,8 @@ class RequestHttp {
   serviceRequest() {
     return [
       (config) => {
-        const userStore = useUserStoreWithOut();
-        const token = userStore.getToken();
+        const accessStore = useAccessStore();
+        const token = accessStore.accessToken;
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
@@ -57,8 +57,7 @@ class RequestHttp {
         return data;
       },
       (error) => {
-        const { response } = error;
-
+        const { response } = error; 
         if (response) {
           return this.handleCode(response.status, response.statusText);
         } else {

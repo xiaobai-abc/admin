@@ -14,11 +14,11 @@ const whiteRoutes = ["/login", "/test", "/test/1", "/test/other"];
 // TODO 重写
 export async function createPermissionGuard(router) {
   const permissionStore = usePermissionStore();
-
+  
   router.beforeEach(async (to, from, next) => {
     const userStore = useUserStore();
     const token = userStore.getToken();
-    
+      console.log(router);
     // 处理白名单路由
     if (whiteRoutes.includes(to.path)) {
       // 已登录用户访问登录页，重定向到首页
