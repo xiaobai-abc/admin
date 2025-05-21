@@ -18,7 +18,17 @@ const staticRoutes = [
     meta: {
       title: "首页",
       icon: "home",
-      order : 1
+      order: 1
+    }
+  },
+  {
+    path: "/auth",
+    name: "Auth",
+    component: () => import("@/pages/auth/index.vue"),
+    meta: {
+      title: "权限测试",
+      icon: "IconLock",
+      order: 999
     }
   }
 ];

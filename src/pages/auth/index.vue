@@ -6,13 +6,14 @@
 
 <script setup>
 import { ref, reactive, h, computed, toRaw } from "vue";
-import { usePermissionStore } from "@/stores/modules/permission.js";
+// import { usePermissionStore } from "@/stores/modules/permission.js";
 import Icon from "@/components/Icon.vue";
-const permissionStore = usePermissionStore();
+// const permissionStore = usePermissionStore();
 const fieldNames = {};
 
 const menu = computed(() => {
-  const list = toRaw(permissionStore.frontMenuList);
+  // const list = toRaw(permissionStore.frontMenuList);
+  const list = [];
   console.log(list);
   const deep = function (arr, callback, parent = {}) {
     const result = [];

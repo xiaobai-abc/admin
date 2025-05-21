@@ -10,7 +10,8 @@ export const AllPermissions = [
   "/life-cycle",
   "/user-management",
   "/customer",
-  "/data-screen"
+  "/data-screen",
+  "/auth"
 ];
 
 [
