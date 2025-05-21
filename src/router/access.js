@@ -3,6 +3,10 @@ import { filterTree, mapTree } from "./utils/tree";
 function generateAccess({ router, roles, routes }) {
   const root = router.getRoutes().find((item) => item.path === "/");
 
+  // 获取已经有的路由名
+  const names = root.children.map((item) => item.name) ?? [];
+
+
   // 生成路由
   const accessibleRoutes = generateRoutes({
     roles,
@@ -11,6 +15,10 @@ function generateAccess({ router, roles, routes }) {
 
   // 追加路由
   accessibleRoutes.forEach((route) => {
+    // 防止重复添加
+    if(names.includes(route.name)) {
+      return;
+    }
     root.children.push(route);
   });
 

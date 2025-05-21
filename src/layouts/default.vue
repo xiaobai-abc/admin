@@ -99,6 +99,7 @@ window.addEventListener("resize", () => {
 
 function handOut() {
   console.log("layout default  退出登录");
+  // userStore.logout();
   userStore.logout();
 }
 </script>

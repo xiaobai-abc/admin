@@ -4,6 +4,7 @@ import { useRouter } from "vue-router";
 import { useAccessStore } from "./access";
 import { getAuthCache, setAuthCache } from "@/utils/storage";
 import { AllPermissions } from "@/auth/permissions";
+import { resetRoutes } from "@/router/index";
 
 export const useUserStore = defineStore("app-user", () => {
   const accessStore = useAccessStore();
@@ -18,6 +19,14 @@ export const useUserStore = defineStore("app-user", () => {
       accessStore.setAccessToken(token);
     }
   })();
+
+  function reset() {
+    userInfo.value = {};
+    accessStore.setIsAccessChecked(false);
+    accessStore.setAccessCodes([]);
+    accessStore.setAccessToken("");
+    setAuthCache("");
+  }
 
   function login(data) {
     return new Promise((resolve, reject) => {
@@ -63,9 +72,29 @@ export const useUserStore = defineStore("app-user", () => {
     });
   }
 
+  async function logout() {
+    // 移除本地存储
+    setAuthCache("");
+    // 重置store
+    // accessStore.$reset();
+    reset();
+    // 重置用户信息
+    userInfo.value = {};
+    resetRoutes();
+    await router.replace({
+      path: "/login"
+      // query: redirect
+      //   ? {
+      //       redirect: encodeURIComponent(router.currentRoute.value.fullPath)
+      //     }
+      //   : {}
+    });
+  }
+
   return {
     userInfo,
     login,
+    logout,
     getUserInfoAction
   };
 });

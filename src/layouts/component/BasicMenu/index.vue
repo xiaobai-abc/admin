@@ -1,6 +1,5 @@
 <!-- 左侧菜单 -->
 <template>
-  {{ currentRoute }}
   <a-menu
     class="menu"
     :selected-keys="[currentRoute]"
