@@ -14,7 +14,7 @@ update 分支
 
 ## 稿图地址
 
-- [figma](https://www.figma.com/design/oTqutIzzJyb0PP7CxrI4Rf/%E6%B7%AB%E7%BE%8A%E8%97%BF%E4%BF%A1%E6%81%AF%E5%8C%96%E7%AE%A1%E7%90%86%E6%9C%8D%E5%8A%A1%E7%B3%BB%E7%BB%9F?node-id=0-1&p=f&t=1NiFb6ZySRB3TEkt-0)
+- 
 - 
 - 
 
